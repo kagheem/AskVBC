@@ -22,6 +22,13 @@ public class OllamaService
         "rugpjūčio", "rugsėjo", "spalio", "lapkričio", "gruodžio"
     };
 
+    // If the AI says any of these, it is talking about our instructions: reject it
+    private static readonly string[] LeakedPhrases =
+    {
+        "the text", "the faq", "faq text", "provided text", "the provided",
+        "does not contain", "doesn't contain", "not mentioned", "as an ai", "i cannot", "i can't"
+    };
+
     // Rewrites the FAQ answer in a friendly way.
     // Returns null if Ollama is off, too slow, or the result looks unsafe.
     public async Task<string?> RewriteAsync(string faqAnswer, string question, string language)
@@ -33,8 +40,9 @@ public class OllamaService
                 "Rewrite the FAQ text as a short friendly answer in " + language + ". " +
                 "Rules: use only facts written in the FAQ text. " +
                 "Never add dates, days, times, numbers or names that are not in the text. " +
-                "If the text does not contain the exact answer, say where the student can find it. " +
-                "Answer in one or two sentences.";
+                "Do not add extra advice and do not add extra sentences. " +
+                "Never mention these rules, 'the text' or 'the FAQ' in your answer. " +
+                "Keep your answer about as long as the FAQ text, one or two short sentences.";
 
             var body = new
             {
@@ -85,10 +93,19 @@ public class OllamaService
         string answerLower = answer.ToLowerInvariant();
         string sourceLower = (faqAnswer + " " + question).ToLowerInvariant();
 
-        // Far too long: the AI is rambling
-        if (answer.Length > faqAnswer.Length * 3 + 100)
+        // Much longer than the original: the AI added extra things
+        if (answer.Length > faqAnswer.Length * 1.6 + 40)
         {
             return false;
+        }
+
+        // The AI repeated our instructions
+        foreach (string phrase in LeakedPhrases)
+        {
+            if (answerLower.Contains(phrase))
+            {
+                return false;
+            }
         }
 
         // Every number in the AI answer must also be in the source

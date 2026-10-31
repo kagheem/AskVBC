@@ -44,6 +44,13 @@ public partial class Form1 : Form
         btnEn.Click += (s, e) => SetLanguage("EN");
         btnLt.Click += (s, e) => SetLanguage("LT");
 
+        // Quick-topic buttons (the first word is the Topic name used in faq.json)
+        btnAdmissions.Click += (s, e) => ShowTopic("Admissions", btnAdmissions.Text);
+        btnVisa.Click += (s, e) => ShowTopic("Visa", btnVisa.Text);
+        btnExams.Click += (s, e) => ShowTopic("Exams", btnExams.Text);
+        btnTimetable.Click += (s, e) => ShowTopic("Timetable", btnTimetable.Text);
+        btnCampus.Click += (s, e) => ShowTopic("Campus", btnCampus.Text);
+
         ApplyLanguage();
 
         AddMessage("Ask VBC", T(
@@ -102,8 +109,86 @@ public partial class Form1 : Form
         btnSend.Text = T("Send", "Siųsti");
     }
 
+    // A student clicked a topic button: show that topic's questions as chips
+    private void ShowTopic(string topic, string topicName)
+    {
+        if (_typingRow != null)
+        {
+            return;
+        }
+
+        List<FaqEntry> entries = _service.Entries
+            .Where(en => string.Equals(en.Topic, topic, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        if (entries.Count == 0)
+        {
+            AddMessage("Ask VBC", T(
+                "I don't have questions in this topic yet. You can still type your own question.",
+                "Šioje temoje klausimų dar neturiu. Vis tiek galite parašyti savo klausimą."));
+            return;
+        }
+
+        AddMessage("Ask VBC", T(
+            "Here are some questions about \"" + topicName + "\":",
+            "Keli klausimai tema \"" + topicName + "\":"));
+        AddSuggestions(entries);
+    }
+
+    // Adds a row of clickable question chips to the chat
+    private void AddSuggestions(List<FaqEntry> entries)
+    {
+        var row = new Panel
+        {
+            BackColor = flowChat.BackColor,
+            Margin = new Padding(0, 0, 0, 8),
+            Tag = "chips"
+        };
+
+        foreach (FaqEntry entry in entries)
+        {
+            string label = (_language == "LT" && !string.IsNullOrWhiteSpace(entry.QuestionLt))
+                ? entry.QuestionLt
+                : entry.QuestionEn;
+
+            var chip = new RoundButton
+            {
+                Text = label,
+                BackColor = Color.White,
+                HoverColor = Color.FromArgb(255, 232, 222),
+                ForeColor = Color.FromArgb(30, 30, 30),
+                Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point),
+                Radius = 17,
+                Height = 34
+            };
+
+            // Clicking a chip asks that exact question
+            chip.Click += async (s, e) => await AskAsync(label, entry);
+            row.Controls.Add(chip);
+        }
+
+        flowChat.Controls.Add(row);
+        LayoutRow(row);
+        flowChat.ScrollControlIntoView(row);
+    }
+
     // Runs when the student clicks Send (or presses Enter)
     private async void btnSend_Click(object? sender, EventArgs e)
+    {
+        string text = txtInput.Text.Trim();
+        if (text == "" || _typingRow != null)
+        {
+            return;
+        }
+
+        txtInput.Clear();
+        txtInput.Focus();
+        await AskAsync(text, null);
+    }
+
+    // Shows the question, finds the answer, and shows it.
+    // "known" is the card to use when the student clicked a chip.
+    private async Task AskAsync(string text, FaqEntry? known)
     {
         // Wait until the previous answer has appeared
         if (_typingRow != null)
@@ -111,16 +196,7 @@ public partial class Form1 : Form
             return;
         }
 
-        string text = txtInput.Text.Trim();
-        if (text == "")
-        {
-            return;
-        }
-
         AddMessage("You", text);
-        txtInput.Clear();
-        txtInput.Focus();
-
         StartTyping();
 
         string reply = T(
@@ -129,8 +205,8 @@ public partial class Form1 : Form
 
         try
         {
-            // Ask the librarian to find the best card
-            FaqEntry? entry = _service.FindAnswer(text);
+            // Use the clicked card, or ask the librarian to search
+            FaqEntry? entry = known ?? _service.FindAnswer(text);
             if (entry != null)
             {
                 bool lt = _language == "LT";
@@ -272,9 +348,15 @@ public partial class Form1 : Form
         return row;
     }
 
-    // Sizes one row and puts its bubble on the left (app) or right (student)
+    // Sizes one row: a bubble goes left (app) or right (student); chips wrap over lines
     private void LayoutRow(Panel row)
     {
+        if (row.Tag is string kind && kind == "chips")
+        {
+            LayoutChips(row);
+            return;
+        }
+
         var bubble = (BubbleLabel)row.Controls[0];
         bool fromUser = (bool)bubble.Tag!;
 
@@ -288,6 +370,35 @@ public partial class Form1 : Form
         bubble.Size = bubble.GetPreferredSize(new Size(maxBubbleWidth, 0));
         bubble.Left = fromUser ? rowWidth - bubble.Width : 0;
         row.Size = new Size(rowWidth, bubble.Height);
+    }
+
+    // Places the chips side by side and starts a new line when there is no room
+    private void LayoutChips(Panel row)
+    {
+        int rowWidth = flowChat.ClientSize.Width - flowChat.Padding.Horizontal - row.Margin.Horizontal;
+        if (rowWidth < 100)
+        {
+            return;
+        }
+
+        int x = 0;
+        int y = 0;
+        foreach (RoundButton chip in row.Controls.OfType<RoundButton>())
+        {
+            int width = TextRenderer.MeasureText(chip.Text, chip.Font).Width + 40;
+            width = Math.Min(width, rowWidth);
+
+            if (x > 0 && x + width > rowWidth)
+            {
+                x = 0;
+                y += 34 + 8;
+            }
+
+            chip.SetBounds(x, y, width, 34);
+            x += width + 8;
+        }
+
+        row.Size = new Size(rowWidth, y + 34);
     }
 
     // Re-sizes every row (used when the window is resized)
