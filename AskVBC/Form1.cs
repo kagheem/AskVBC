@@ -2,12 +2,11 @@ namespace AskVBC;
 
 public partial class Form1 : Form
 {
-    private const string NoAnswerText =
-        "I'm not sure about this one, so I won't guess. Please contact the Study Department: [email to be added]";
-
     private readonly FaqService _service = new FaqService();
     private readonly OllamaService _ollama = new OllamaService();
-    private bool _useAi = true;   // set to false to turn the AI mode off
+    private bool _useAi = true;                  // AI mode on or off
+    private bool _useAiInLithuanian = false;     // keep false until the AI's Lithuanian is checked
+    private string _language = "EN";             // "EN" or "LT"
     private bool _reflowing;
 
     // Fade-in animation for new bubbles (bubble -> progress from 0 to 1)
@@ -41,7 +40,66 @@ public partial class Form1 : Form
             _typingTimer.Dispose();
         };
 
-        AddMessage("Ask VBC", "Hello! I can answer questions about VBC. Type your question below or pick a topic on the left.");
+        // Language buttons
+        btnEn.Click += (s, e) => SetLanguage("EN");
+        btnLt.Click += (s, e) => SetLanguage("LT");
+
+        ApplyLanguage();
+
+        AddMessage("Ask VBC", T(
+            "Hello! I can answer questions about VBC. Type your question below or pick a topic on the left.",
+            "Sveiki! Galiu atsakyti į klausimus apie VBC. Parašykite klausimą žemiau arba pasirinkite temą kairėje."));
+    }
+
+    // Picks the English or the Lithuanian text
+    private string T(string english, string lithuanian)
+    {
+        return _language == "LT" ? lithuanian : english;
+    }
+
+    // Switches the language and tells the student
+    private void SetLanguage(string code)
+    {
+        if (_language == code)
+        {
+            return;
+        }
+
+        _language = code;
+        ApplyLanguage();
+        AddMessage("Ask VBC", T("Language changed to English.", "Kalba pakeista į lietuvių."));
+    }
+
+    // Updates every label and button to the current language
+    private void ApplyLanguage()
+    {
+        bool lt = _language == "LT";
+        Color orange = Color.FromArgb(242, 107, 56);
+        Color dark = Color.FromArgb(36, 36, 36);
+
+        // The active language button is orange
+        btnEn.BackColor = lt ? dark : orange;
+        btnEn.HoverColor = lt ? Color.FromArgb(62, 62, 62) : Color.FromArgb(214, 88, 40);
+        btnLt.BackColor = lt ? orange : dark;
+        btnLt.HoverColor = lt ? Color.FromArgb(214, 88, 40) : Color.FromArgb(62, 62, 62);
+        btnEn.Invalidate();
+        btnLt.Invalidate();
+
+        Text = T("Ask VBC - Student Assistant", "Ask VBC - Studentų asistentas");
+        lblSubtitle.Text = T("Student Assistant", "Studentų asistentas");
+        lblTopics.Text = T("QUICK TOPICS", "GREITOS TEMOS");
+        btnAdmissions.Text = T("Admissions", "Priėmimas");
+        btnVisa.Text = T("Visa & permits", "Vizos ir leidimai");
+        btnExams.Text = T("Exams", "Egzaminai");
+        btnTimetable.Text = T("Timetable", "Tvarkaraštis");
+        btnCampus.Text = T("Campus life", "Studentų gyvenimas");
+        lblLanguage.Text = T("LANGUAGE", "KALBA");
+        lblHeader.Text = T("Hi! How can I help you?", "Sveiki! Kuo galiu padėti?");
+        lblHeaderSub.Text = T(
+            "Admissions, visas, exams, timetable and campus life.",
+            "Priėmimas, vizos, egzaminai, tvarkaraštis ir studentų gyvenimas.");
+        txtInput.PlaceholderText = T("Type your question...", "Parašykite savo klausimą...");
+        btnSend.Text = T("Send", "Siųsti");
     }
 
     // Runs when the student clicks Send (or presses Enter)
@@ -65,19 +123,29 @@ public partial class Form1 : Form
 
         StartTyping();
 
-        string reply = NoAnswerText;
+        string reply = T(
+            "I'm not sure about this one, so I won't guess. Please contact the Study Department: [email to be added]",
+            "Dėl šio klausimo neturiu patikimo atsakymo, todėl nespėlioju. Susisiekite su Studijų skyriumi: [el. paštas bus pridėtas]");
+
         try
         {
             // Ask the librarian to find the best card
             FaqEntry? entry = _service.FindAnswer(text);
             if (entry != null)
             {
-                reply = entry.AnswerEn;
+                bool lt = _language == "LT";
+
+                // Use the Lithuanian answer when we have one
+                string faqAnswer = (lt && !string.IsNullOrWhiteSpace(entry.AnswerLt))
+                    ? entry.AnswerLt
+                    : entry.AnswerEn;
+                reply = faqAnswer;
 
                 // Optional: ask Ollama to make the answer friendlier
-                if (_useAi)
+                bool aiAllowed = _useAi && (!lt || _useAiInLithuanian);
+                if (aiAllowed)
                 {
-                    string? aiReply = await _ollama.RewriteAsync(entry.AnswerEn, text, "English");
+                    string? aiReply = await _ollama.RewriteAsync(faqAnswer, text, lt ? "Lithuanian" : "English");
                     if (aiReply != null)
                     {
                         reply = aiReply;
