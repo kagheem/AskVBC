@@ -6,6 +6,8 @@ public partial class Form1 : Form
         "I'm not sure about this one, so I won't guess. Please contact the Study Department: [email to be added]";
 
     private readonly FaqService _service = new FaqService();
+    private readonly OllamaService _ollama = new OllamaService();
+    private bool _useAi = true;   // set to false to turn the AI mode off
     private bool _reflowing;
 
     // Fade-in animation for new bubbles (bubble -> progress from 0 to 1)
@@ -17,7 +19,7 @@ public partial class Form1 : Form
     private Panel? _typingRow;
     private BubbleLabel? _typingBubble;
     private int _typingTicks;
-    private string _pendingReply = "";
+    private DateTime _typingStarted;
 
     public Form1()
     {
@@ -43,7 +45,7 @@ public partial class Form1 : Form
     }
 
     // Runs when the student clicks Send (or presses Enter)
-    private void btnSend_Click(object? sender, EventArgs e)
+    private async void btnSend_Click(object? sender, EventArgs e)
     {
         // Wait until the previous answer has appeared
         if (_typingRow != null)
@@ -61,26 +63,64 @@ public partial class Form1 : Form
         txtInput.Clear();
         txtInput.Focus();
 
-        // Ask the librarian to find the best card
-        FaqEntry? entry = _service.FindAnswer(text);
-        if (entry != null)
+        StartTyping();
+
+        string reply = NoAnswerText;
+        try
         {
-            ShowReply(entry.AnswerEn);
+            // Ask the librarian to find the best card
+            FaqEntry? entry = _service.FindAnswer(text);
+            if (entry != null)
+            {
+                reply = entry.AnswerEn;
+
+                // Optional: ask Ollama to make the answer friendlier
+                if (_useAi)
+                {
+                    string? aiReply = await _ollama.RewriteAsync(entry.AnswerEn, text, "English");
+                    if (aiReply != null)
+                    {
+                        reply = aiReply;
+                    }
+                }
+            }
         }
-        else
+        finally
         {
-            ShowReply(NoAnswerText);
+            await FinishTypingAsync(reply);
         }
     }
 
-    // Shows the pulsing dots for about a second, then the real reply
-    private void ShowReply(string reply)
+    // Shows the pulsing dots while we search and wait for the AI
+    private void StartTyping()
     {
-        _pendingReply = reply;
         _typingTicks = 0;
+        _typingStarted = DateTime.Now;
         _typingRow = AddMessage("Ask VBC", "\u25CF  \u25CF  \u25CF", false);
         _typingBubble = (BubbleLabel)_typingRow.Controls[0];
         _typingTimer.Start();
+    }
+
+    // Removes the dots and shows the real reply
+    private async Task FinishTypingAsync(string reply)
+    {
+        // Keep the dots visible for at least ~0.9 seconds so it feels natural
+        int remaining = 900 - (int)(DateTime.Now - _typingStarted).TotalMilliseconds;
+        if (remaining > 0)
+        {
+            await Task.Delay(remaining);
+        }
+
+        _typingTimer.Stop();
+        if (_typingRow != null)
+        {
+            flowChat.Controls.Remove(_typingRow);
+            _typingRow.Dispose();
+        }
+        _typingRow = null;
+        _typingBubble = null;
+
+        AddMessage("Ask VBC", reply);
     }
 
     private void TypingTick(object? sender, EventArgs e)
@@ -92,21 +132,6 @@ public partial class Form1 : Form
         {
             _typingBubble.Progress = 0.65f + 0.35f * (float)Math.Sin(_typingTicks * 0.25);
             _typingBubble.Invalidate();
-        }
-
-        // After about 1.2 seconds, replace the dots with the answer
-        if (_typingTicks >= 40)
-        {
-            _typingTimer.Stop();
-            if (_typingRow != null)
-            {
-                flowChat.Controls.Remove(_typingRow);
-                _typingRow.Dispose();
-            }
-            _typingRow = null;
-            _typingBubble = null;
-
-            AddMessage("Ask VBC", _pendingReply);
         }
     }
 
