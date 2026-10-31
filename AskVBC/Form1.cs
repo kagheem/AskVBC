@@ -1,0 +1,220 @@
+namespace AskVBC;
+
+public partial class Form1 : Form
+{
+    private const string NoAnswerText =
+        "I'm not sure about this one, so I won't guess. Please contact the Study Department: [email to be added]";
+
+    private readonly FaqService _service = new FaqService();
+    private bool _reflowing;
+
+    // Fade-in animation for new bubbles (bubble -> progress from 0 to 1)
+    private readonly Dictionary<BubbleLabel, float> _fading = new Dictionary<BubbleLabel, float>();
+    private readonly System.Windows.Forms.Timer _fadeTimer = new System.Windows.Forms.Timer { Interval = 15 };
+
+    // "Typing..." indicator
+    private readonly System.Windows.Forms.Timer _typingTimer = new System.Windows.Forms.Timer { Interval = 30 };
+    private Panel? _typingRow;
+    private BubbleLabel? _typingBubble;
+    private int _typingTicks;
+    private string _pendingReply = "";
+
+    public Form1()
+    {
+        InitializeComponent();
+
+        // Load the cards from faq.json
+        _service.Load();
+
+        // When the window changes size, rearrange the bubbles
+        flowChat.ClientSizeChanged += (s, e) => ReflowRows();
+
+        _fadeTimer.Tick += FadeTick;
+        _typingTimer.Tick += TypingTick;
+        FormClosed += (s, e) =>
+        {
+            _fadeTimer.Stop();
+            _typingTimer.Stop();
+            _fadeTimer.Dispose();
+            _typingTimer.Dispose();
+        };
+
+        AddMessage("Ask VBC", "Hello! I can answer questions about VBC. Type your question below or pick a topic on the left.");
+    }
+
+    // Runs when the student clicks Send (or presses Enter)
+    private void btnSend_Click(object? sender, EventArgs e)
+    {
+        // Wait until the previous answer has appeared
+        if (_typingRow != null)
+        {
+            return;
+        }
+
+        string text = txtInput.Text.Trim();
+        if (text == "")
+        {
+            return;
+        }
+
+        AddMessage("You", text);
+        txtInput.Clear();
+        txtInput.Focus();
+
+        // Ask the librarian to find the best card
+        FaqEntry? entry = _service.FindAnswer(text);
+        if (entry != null)
+        {
+            ShowReply(entry.AnswerEn);
+        }
+        else
+        {
+            ShowReply(NoAnswerText);
+        }
+    }
+
+    // Shows the pulsing dots for about a second, then the real reply
+    private void ShowReply(string reply)
+    {
+        _pendingReply = reply;
+        _typingTicks = 0;
+        _typingRow = AddMessage("Ask VBC", "\u25CF  \u25CF  \u25CF", false);
+        _typingBubble = (BubbleLabel)_typingRow.Controls[0];
+        _typingTimer.Start();
+    }
+
+    private void TypingTick(object? sender, EventArgs e)
+    {
+        _typingTicks++;
+
+        // The dots pulse between faint and clear
+        if (_typingBubble != null)
+        {
+            _typingBubble.Progress = 0.65f + 0.35f * (float)Math.Sin(_typingTicks * 0.25);
+            _typingBubble.Invalidate();
+        }
+
+        // After about 1.2 seconds, replace the dots with the answer
+        if (_typingTicks >= 40)
+        {
+            _typingTimer.Stop();
+            if (_typingRow != null)
+            {
+                flowChat.Controls.Remove(_typingRow);
+                _typingRow.Dispose();
+            }
+            _typingRow = null;
+            _typingBubble = null;
+
+            AddMessage("Ask VBC", _pendingReply);
+        }
+    }
+
+    // Moves each new bubble from invisible to visible, sliding up a little
+    private void FadeTick(object? sender, EventArgs e)
+    {
+        foreach (BubbleLabel bubble in _fading.Keys.ToList())
+        {
+            if (bubble.IsDisposed)
+            {
+                _fading.Remove(bubble);
+                continue;
+            }
+
+            float t = Math.Min(1f, _fading[bubble] + 0.07f);
+            _fading[bubble] = t;
+
+            // "Ease out": fast at the start, slow at the end
+            float eased = 1f - (float)Math.Pow(1f - t, 3);
+            bubble.Progress = eased;
+            bubble.Top = (int)((1f - eased) * 14);
+            bubble.Invalidate();
+
+            if (t >= 1f)
+            {
+                _fading.Remove(bubble);
+            }
+        }
+
+        if (_fading.Count == 0)
+        {
+            _fadeTimer.Stop();
+        }
+    }
+
+    // Adds one bubble to the chat and returns its row
+    private Panel AddMessage(string who, string message, bool animate = true)
+    {
+        bool fromUser = who == "You";
+
+        var bubble = new BubbleLabel
+        {
+            Text = message,
+            Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point),
+            Padding = new Padding(16, 10, 16, 10),
+            BubbleColor = fromUser ? Color.FromArgb(242, 107, 56) : Color.FromArgb(236, 231, 226),
+            ForeColor = fromUser ? Color.White : Color.FromArgb(30, 30, 30),
+            Tag = fromUser,
+            Progress = animate ? 0f : 1f
+        };
+
+        // Each bubble sits in a "row" so we can push it left or right
+        var row = new Panel
+        {
+            BackColor = flowChat.BackColor,
+            Margin = new Padding(0, 0, 0, 8)
+        };
+        row.Controls.Add(bubble);
+        flowChat.Controls.Add(row);
+
+        LayoutRow(row);
+        flowChat.ScrollControlIntoView(row);
+
+        if (animate)
+        {
+            _fading[bubble] = 0f;
+            _fadeTimer.Start();
+        }
+
+        return row;
+    }
+
+    // Sizes one row and puts its bubble on the left (app) or right (student)
+    private void LayoutRow(Panel row)
+    {
+        var bubble = (BubbleLabel)row.Controls[0];
+        bool fromUser = (bool)bubble.Tag!;
+
+        int rowWidth = flowChat.ClientSize.Width - flowChat.Padding.Horizontal - row.Margin.Horizontal;
+        if (rowWidth < 100)
+        {
+            return;
+        }
+
+        int maxBubbleWidth = (int)(rowWidth * 0.72);
+        bubble.Size = bubble.GetPreferredSize(new Size(maxBubbleWidth, 0));
+        bubble.Left = fromUser ? rowWidth - bubble.Width : 0;
+        row.Size = new Size(rowWidth, bubble.Height);
+    }
+
+    // Re-sizes every row (used when the window is resized)
+    private void ReflowRows()
+    {
+        if (_reflowing)
+        {
+            return;
+        }
+
+        _reflowing = true;
+        flowChat.SuspendLayout();
+        foreach (Control c in flowChat.Controls)
+        {
+            if (c is Panel row)
+            {
+                LayoutRow(row);
+            }
+        }
+        flowChat.ResumeLayout();
+        _reflowing = false;
+    }
+}

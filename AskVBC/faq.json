@@ -1,0 +1,52 @@
+﻿[
+  {
+    "Id": 1,
+    "Topic": "Admissions",
+    "QuestionEn": "Which documents do I need for admission?",
+    "QuestionLt": "Kokių dokumentų reikia stojant?",
+    "AnswerEn": "The full document checklist is on the VBC website in the Admissions section. If you are not sure about your case, please contact the Admissions office.",
+    "AnswerLt": "Pilną dokumentų sąrašą rasite VBC svetainėje, skyriuje Priėmimas. Jei abejojate dėl savo atvejo, kreipkitės į Priėmimo skyrių.",
+    "Keywords": [ "admission", "documents", "apply", "application", "stojimas", "dokumentai", "stoti" ],
+    "Contact": "Admissions office: [email to be added]"
+  },
+  {
+    "Id": 2,
+    "Topic": "Visa",
+    "QuestionEn": "How do I extend my residence permit?",
+    "QuestionLt": "Kaip pratęsti leidimą gyventi?",
+    "AnswerEn": "You should start the extension well before your permit expires. The International Office can explain the steps and help you.",
+    "AnswerLt": "Pratęsimo procesą reikia pradėti gerokai prieš leidimo galiojimo pabaigą. Tarptautinis skyrius paaiškins žingsnius ir padės.",
+    "Keywords": [ "residence", "permit", "visa", "extend", "renew", "leidimas", "gyventi", "viza", "pratesti" ],
+    "Contact": "International Office: [email to be added]"
+  },
+  {
+    "Id": 3,
+    "Topic": "Exams",
+    "QuestionEn": "When does the exam session start?",
+    "QuestionLt": "Kada prasideda egzaminų sesija?",
+    "AnswerEn": "The exam session dates are published in the VBC study calendar.",
+    "AnswerLt": "Egzaminų sesijos datos skelbiamos VBC studijų kalendoriuje.",
+    "Keywords": [ "exam", "exams", "session", "calendar", "egzaminai", "sesija", "kalendorius" ],
+    "Contact": "Study Department: [email to be added]"
+  },
+  {
+    "Id": 4,
+    "Topic": "Timetable",
+    "QuestionEn": "Where can I see my timetable?",
+    "QuestionLt": "Kur galiu rasti savo tvarkaraštį?",
+    "AnswerEn": "Your timetable is published on the VBC website. Check it regularly, because changes can happen.",
+    "AnswerLt": "Tvarkaraštis skelbiamas VBC svetainėje. Tikrinkite jį reguliariai, nes pakeitimų pasitaiko.",
+    "Keywords": [ "timetable", "schedule", "classes", "lessons", "tvarkarastis", "paskaitos" ],
+    "Contact": "Study Department: [email to be added]"
+  },
+  {
+    "Id": 5,
+    "Topic": "Admissions",
+    "QuestionEn": "How do I pay my tuition fee?",
+    "QuestionLt": "Kaip sumokėti mokestį už studijas?",
+    "AnswerEn": "Information about the fee amount and payment methods is on the VBC website. For questions about your own account, contact the Finance office.",
+    "AnswerLt": "Informaciją apie mokesčio dydį ir apmokėjimo būdus rasite VBC svetainėje. Dėl savo sąskaitos kreipkitės į Finansų skyrių.",
+    "Keywords": [ "tuition", "fee", "pay", "payment", "mokestis", "moketi", "apmokejimas" ],
+    "Contact": "Finance office: [email to be added]"
+  }
+]
