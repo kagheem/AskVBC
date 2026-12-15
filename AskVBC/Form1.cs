@@ -5,7 +5,7 @@ public partial class Form1 : Form
     private readonly FaqService _service = new FaqService();
     private readonly OllamaService _ollama = new OllamaService();
     private bool _useAi = true;                  // AI mode on or off
-    private bool _useAiInLithuanian = false;     // keep false until the AI's Lithuanian is checked
+    private bool _useAiInLithuanian = true;      // tested 2026-12-15: understandable, small grammar mistakes
     private string _language = "EN";             // "EN" or "LT"
     private bool _reflowing;
 
@@ -20,9 +20,44 @@ public partial class Form1 : Form
     private int _typingTicks;
     private DateTime _typingStarted;
 
-    public Form1()
+    // Login: who is using the app (null in developer mode, without Supabase)
+    private readonly SupabaseAuth? _auth;
+    private readonly UserSession? _session;
+
+    // True when the student clicked "Log out" (Program.cs then shows the login window)
+    public bool LoggedOut { get; private set; }
+    public string Language => _language;
+
+    private readonly Label lblUser = new Label();
+    private readonly RoundButton btnLogout = new RoundButton();
+
+    // "My chats": saving conversations (null in developer mode)
+    private readonly ChatStore? _store;
+    private string? _currentChatId;          // null = this chat is not saved yet
+    private int _chatNumber;                 // changes on "New chat", so a late save can't mix two chats
+    private bool _saveWarningShown;
+    private readonly SemaphoreSlim _saveLock = new SemaphoreSlim(1, 1);   // one save at a time
+    private readonly RoundButton btnMyChats = new RoundButton();
+    private readonly RoundButton btnNewChat = new RoundButton();
+
+    // Developer mode: no login
+    public Form1() : this(null, null, "EN")
+    {
+    }
+
+    public Form1(SupabaseAuth? auth, UserSession? session, string language)
     {
         InitializeComponent();
+
+        _auth = auth;
+        _session = session;
+        _language = language == "LT" ? "LT" : "EN";
+        if (auth != null && session != null)
+        {
+            _store = new ChatStore(auth, session);
+        }
+        SetUpAccountArea();
+        SetUpChatButtons();
 
         // Load the cards from faq.json
         _service.Load();
@@ -52,10 +87,235 @@ public partial class Form1 : Form
         btnCampus.Click += (s, e) => ShowTopic("Campus", btnCampus.Text);
 
         ApplyLanguage();
+        ShowGreeting();
+    }
 
+    private void ShowGreeting()
+    {
         AddMessage("Ask VBC", T(
             "Hello! I can answer questions about VBC. Type your question below or pick a topic on the left.",
             "Sveiki! Galiu atsakyti į klausimus apie VBC. Parašykite klausimą žemiau arba pasirinkite temą kairėje."));
+    }
+
+    // "My chats" in the sidebar (under the topics) and "New chat" in the header
+    private void SetUpChatButtons()
+    {
+        if (_store == null)
+        {
+            return; // developer mode: nothing is saved
+        }
+
+        btnMyChats.BackColor = Color.FromArgb(36, 36, 36);
+        btnMyChats.HoverColor = Color.FromArgb(62, 62, 62);
+        btnMyChats.ForeColor = Color.White;
+        btnMyChats.Radius = btnCampus.Radius;
+        btnMyChats.LeftAligned = btnCampus.LeftAligned;
+        btnMyChats.Font = btnCampus.Font;
+        btnMyChats.Location = new Point(btnCampus.Left, btnCampus.Bottom + 16);
+        btnMyChats.Size = btnCampus.Size;
+        btnMyChats.Click += async (s, e) => await OpenMyChatsAsync();
+        pnlSidebar.Controls.Add(btnMyChats);
+
+        btnNewChat.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnNewChat.BackColor = Color.White;
+        btnNewChat.HoverColor = Color.FromArgb(255, 232, 222);
+        btnNewChat.ForeColor = Color.FromArgb(30, 30, 30);
+        btnNewChat.Radius = 18;
+        btnNewChat.Font = new Font("Bahnschrift", 10F, FontStyle.Bold, GraphicsUnit.Point);
+        btnNewChat.Size = new Size(130, 36);
+        btnNewChat.Location = new Point(pnlHeader.ClientSize.Width - btnNewChat.Width - 24,
+            (pnlHeader.ClientSize.Height - btnNewChat.Height) / 2);
+        btnNewChat.Click += (s, e) => StartNewChat();
+        pnlHeader.Controls.Add(btnNewChat);
+    }
+
+    // Empties the chat area (used by "New chat" and when opening an old chat)
+    private void ClearChat()
+    {
+        var old = flowChat.Controls.Cast<Control>().ToList();
+        flowChat.Controls.Clear();
+        _fading.Clear();
+        foreach (Control c in old)
+        {
+            c.Dispose();
+        }
+    }
+
+    private void StartNewChat()
+    {
+        if (_typingRow != null)
+        {
+            return; // wait until the current answer has appeared
+        }
+
+        ClearChat();
+        _currentChatId = null;
+        _chatNumber++;
+        _saveWarningShown = false;
+        ShowGreeting();
+        txtInput.Focus();
+    }
+
+    // Saves one question and its answer. The first question creates the chat and becomes its title.
+    private async Task SaveExchangeAsync(string question, string answer, string? source)
+    {
+        if (_store == null)
+        {
+            return;
+        }
+
+        int chatNumber = _chatNumber;
+        await _saveLock.WaitAsync();
+        try
+        {
+            string? chatId = _currentChatId;
+            if (chatId == null)
+            {
+                string title = question.Length > 60 ? question.Substring(0, 57) + "..." : question;
+                chatId = await _store.CreateChatAsync(title);
+                if (chatId == null)
+                {
+                    ShowSaveWarning();
+                    return;
+                }
+
+                // Only remember it if the student did not start a new chat meanwhile
+                if (chatNumber == _chatNumber)
+                {
+                    _currentChatId = chatId;
+                }
+            }
+
+            bool ok = await _store.AddMessageAsync(chatId, "user", question, null)
+                      && await _store.AddMessageAsync(chatId, "assistant", answer, source);
+            if (!ok)
+            {
+                ShowSaveWarning();
+            }
+        }
+        catch (Exception)
+        {
+            ShowSaveWarning();
+        }
+        finally
+        {
+            _saveLock.Release();
+        }
+    }
+
+    // Tells the student once per chat that saving failed (the chat itself still works)
+    private void ShowSaveWarning()
+    {
+        if (_saveWarningShown || IsDisposed)
+        {
+            return;
+        }
+
+        _saveWarningShown = true;
+        AddNote(T(
+            "This chat could not be saved to My chats. Check your internet connection.",
+            "Šio pokalbio nepavyko išsaugoti. Patikrinkite interneto ryšį."));
+    }
+
+    // Opens the "My chats" window; if the student picks a chat, shows it here
+    private async Task OpenMyChatsAsync()
+    {
+        if (_store == null || _typingRow != null)
+        {
+            return;
+        }
+
+        string? pickedId;
+        List<string> deleted;
+        using (var dialog = new ChatsForm(_store, _language))
+        {
+            dialog.ShowDialog(this);
+            pickedId = dialog.SelectedChatId;
+            deleted = dialog.DeletedChatIds;
+        }
+
+        // The chat on screen was deleted: start fresh
+        if (_currentChatId != null && deleted.Contains(_currentChatId) && pickedId == null)
+        {
+            StartNewChat();
+        }
+
+        if (pickedId != null)
+        {
+            await LoadChatAsync(pickedId);
+        }
+    }
+
+    private async Task LoadChatAsync(string chatId)
+    {
+        List<ChatMessage>? messages = await _store!.LoadMessagesAsync(chatId);
+        if (messages == null)
+        {
+            AddNote(T("Could not open this chat. Check your internet connection.",
+                      "Nepavyko atidaryti pokalbio. Patikrinkite interneto ryšį."));
+            return;
+        }
+
+        ClearChat();
+        _currentChatId = chatId;
+        _chatNumber++;
+        _saveWarningShown = false;
+
+        flowChat.SuspendLayout();
+        foreach (ChatMessage m in messages)
+        {
+            AddMessage(m.Role == "user" ? "You" : "Ask VBC", m.Content, false);
+            if (m.Role == "assistant" && !string.IsNullOrWhiteSpace(m.Source))
+            {
+                AddNote(m.Source);
+            }
+        }
+        flowChat.ResumeLayout();
+
+        AddNote(T("You can continue this chat below.", "Šį pokalbį galite tęsti žemiau."));
+    }
+
+    // Adds the student's email and a "Log out" button to the sidebar, above LANGUAGE
+    private void SetUpAccountArea()
+    {
+        if (_session == null)
+        {
+            return; // developer mode: nobody is logged in
+        }
+
+        lblUser.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        lblUser.AutoSize = false;
+        lblUser.AutoEllipsis = true;   // a long email ends with "..."
+        lblUser.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
+        lblUser.ForeColor = Color.FromArgb(170, 170, 170);
+        lblUser.Location = new Point(26, lblLanguage.Top - 82);
+        lblUser.Size = new Size(184, 20);
+        lblUser.Text = _session.Email;
+
+        btnLogout.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        btnLogout.BackColor = Color.FromArgb(36, 36, 36);
+        btnLogout.HoverColor = Color.FromArgb(62, 62, 62);
+        btnLogout.ForeColor = Color.White;
+        btnLogout.Radius = 19;
+        btnLogout.Font = new Font("Bahnschrift", 10F, FontStyle.Bold, GraphicsUnit.Point);
+        btnLogout.Location = new Point(22, lblLanguage.Top - 58);
+        btnLogout.Size = new Size(186, 38);
+        btnLogout.Click += async (s, e) => await LogOutAsync();
+
+        pnlSidebar.Controls.Add(lblUser);
+        pnlSidebar.Controls.Add(btnLogout);
+    }
+
+    private async Task LogOutAsync()
+    {
+        btnLogout.Enabled = false;
+        if (_auth != null && _session != null)
+        {
+            await _auth.LogOutAsync(_session);
+        }
+
+        LoggedOut = true;
+        Close();
     }
 
     // Picks the English or the Lithuanian text
@@ -105,6 +365,9 @@ public partial class Form1 : Form
         lblHeaderSub.Text = T(
             "Admissions, visas, exams, timetable and campus life.",
             "Priėmimas, vizos, egzaminai, tvarkaraštis ir studentų gyvenimas.");
+        btnLogout.Text = T("Log out", "Atsijungti");
+        btnMyChats.Text = T("My chats", "Mano pokalbiai");
+        btnNewChat.Text = T("+ New chat", "+ Naujas");
         txtInput.PlaceholderText = T("Type your question...", "Parašykite savo klausimą...");
         btnSend.Text = T("Send", "Siųsti");
     }
@@ -199,33 +462,55 @@ public partial class Form1 : Form
         AddMessage("You", text);
         StartTyping();
 
+        bool lt = _language == "LT";
+        string languageName = lt ? "Lithuanian" : "English";
+        bool aiAllowed = _useAi && (!lt || _useAiInLithuanian);
+
+        // Used when there is no FAQ card and the AI is off or not running
         string reply = T(
             "I'm not sure about this one, so I won't guess. Please contact the Study Department: [email to be added]",
             "Dėl šio klausimo neturiu patikimo atsakymo, todėl nespėlioju. Susisiekite su Studijų skyriumi: [el. paštas bus pridėtas]");
+        string? sourceNote = null;   // the grey line under the answer
 
+        FaqEntry? entry = null;
         try
         {
             // Use the clicked card, or ask the librarian to search
-            FaqEntry? entry = known ?? _service.FindAnswer(text);
+            entry = known ?? _service.FindAnswer(text);
             if (entry != null)
             {
-                bool lt = _language == "LT";
-
-                // Use the Lithuanian answer when we have one
+                // 1) The FAQ has an answer: use the official text
                 string faqAnswer = (lt && !string.IsNullOrWhiteSpace(entry.AnswerLt))
                     ? entry.AnswerLt
                     : entry.AnswerEn;
                 reply = faqAnswer;
 
-                // Optional: ask Ollama to make the answer friendlier
-                bool aiAllowed = _useAi && (!lt || _useAiInLithuanian);
+                string source = (lt && !string.IsNullOrWhiteSpace(entry.SourceLt)) ? entry.SourceLt : entry.SourceEn;
+                if (!string.IsNullOrWhiteSpace(source))
+                {
+                    sourceNote = T("Source: ", "Šaltinis: ") + source;
+                }
+
+                // Optional: ask Ollama to make the answer friendlier (checked by the safety net)
                 if (aiAllowed)
                 {
-                    string? aiReply = await _ollama.RewriteAsync(faqAnswer, text, lt ? "Lithuanian" : "English");
+                    string? aiReply = await _ollama.RewriteAsync(faqAnswer, text, languageName);
                     if (aiReply != null)
                     {
                         reply = aiReply;
                     }
+                }
+            }
+            else if (aiAllowed)
+            {
+                // 2) No FAQ card: let the AI answer from general knowledge, with a clear warning label
+                string? aiReply = await _ollama.AnswerFreelyAsync(text, languageName);
+                if (aiReply != null)
+                {
+                    reply = aiReply;
+                    sourceNote = T(
+                        "AI answer, not from official VBC sources. Please double-check important information.",
+                        "DI atsakymas, ne iš oficialių VBC šaltinių. Svarbią informaciją pasitikrinkite.");
                 }
             }
         }
@@ -233,6 +518,63 @@ public partial class Form1 : Form
         {
             await FinishTypingAsync(reply);
         }
+
+        if (sourceNote != null)
+        {
+            AddNote(sourceNote);
+        }
+
+        if (entry != null)
+        {
+            ShowFollowUps(entry);
+        }
+
+        // Save the question and the answer to "My chats" (only when logged in)
+        await SaveExchangeAsync(text, reply, sourceNote);
+    }
+
+    // Under an answer: related questions to click
+    private void ShowFollowUps(FaqEntry entry)
+    {
+        // Turn the follow-up Id numbers into cards (skip any Id that does not exist)
+        List<FaqEntry> followUps = entry.FollowUps
+            .Select(id => _service.FindById(id))
+            .Where(f => f != null)
+            .Select(f => f!)
+            .ToList();
+
+        if (followUps.Count > 0)
+        {
+            AddNote(T("You may also ask:", "Taip pat galite paklausti:"));
+            AddSuggestions(followUps);
+        }
+    }
+
+    // Adds a small grey line of text to the chat (used for sources and hints)
+    private void AddNote(string text)
+    {
+        var note = new Label
+        {
+            Text = text,
+            Font = new Font("Segoe UI", 9F, FontStyle.Italic, GraphicsUnit.Point),
+            ForeColor = Color.FromArgb(120, 120, 120),
+            BackColor = flowChat.BackColor,
+            AutoSize = false,
+            UseMnemonic = false,
+            Padding = new Padding(6, 0, 0, 0)
+        };
+
+        var row = new Panel
+        {
+            BackColor = flowChat.BackColor,
+            Margin = new Padding(0, 0, 0, 6),
+            Tag = "note"
+        };
+        row.Controls.Add(note);
+        flowChat.Controls.Add(row);
+
+        LayoutRow(row);
+        flowChat.ScrollControlIntoView(row);
     }
 
     // Shows the pulsing dots while we search and wait for the AI
@@ -357,6 +699,12 @@ public partial class Form1 : Form
             return;
         }
 
+        if (row.Tag is string noteKind && noteKind == "note")
+        {
+            LayoutNote(row);
+            return;
+        }
+
         var bubble = (BubbleLabel)row.Controls[0];
         bool fromUser = (bool)bubble.Tag!;
 
@@ -399,6 +747,23 @@ public partial class Form1 : Form
         }
 
         row.Size = new Size(rowWidth, y + 34);
+    }
+
+    // Sizes a note row: the grey text wraps if it is too long
+    private void LayoutNote(Panel row)
+    {
+        int rowWidth = flowChat.ClientSize.Width - flowChat.Padding.Horizontal - row.Margin.Horizontal;
+        if (rowWidth < 100)
+        {
+            return;
+        }
+
+        var note = (Label)row.Controls[0];
+        int maxWidth = (int)(rowWidth * 0.72);
+        Size size = TextRenderer.MeasureText(note.Text, note.Font,
+            new Size(maxWidth - note.Padding.Horizontal, 0), TextFormatFlags.WordBreak);
+        note.SetBounds(0, 0, size.Width + note.Padding.Horizontal + 2, size.Height);
+        row.Size = new Size(rowWidth, note.Height);
     }
 
     // Re-sizes every row (used when the window is resized)

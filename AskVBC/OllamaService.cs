@@ -7,7 +7,8 @@ namespace AskVBC;
 // Talks to Ollama (the "kitchen") running on this computer
 public class OllamaService
 {
-    private static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+    // 60 seconds: the first question after starting the computer loads the model, which is slow
+    private static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
     private const string ChatUrl = "http://localhost:11434/api/chat";
     private const string ModelName = "qwen3.5:4b";
 
@@ -84,6 +85,53 @@ public class OllamaService
         {
             // Ollama not installed, not running, too slow, or a bad reply: use the plain FAQ answer
             return null;
+        }
+    }
+
+    // Answers a question that is NOT in the FAQ, from the model's general knowledge.
+    // The app labels these answers "AI answer, not from official VBC sources".
+    // Returns null if Ollama is off, too slow, or gave an empty reply.
+    public async Task<string?> AnswerFreelyAsync(string question, string language)
+    {
+        try
+        {
+            string system =
+                "You are Ask VBC, a helpful assistant for students of Vilnius Business College (VBC) in Lithuania. " +
+                "Answer in " + language + ". Answer the student's question helpfully in 2-4 short sentences. " +
+                "You do NOT know VBC's own facts: fees, prices, dates, deadlines, office hours, room numbers, " +
+                "email addresses, phone numbers, staff names or college rules. Never guess them. " +
+                "If the question needs such a fact, give general help and tell the student to check " +
+                "the VBC website or contact the Study Department. Never invent links.";
+
+            var body = new
+            {
+                model = ModelName,
+                stream = false,
+                think = false,
+                keep_alive = "30m",
+                options = new { temperature = 0.2 },   // a little freedom, but stay calm and factual
+                messages = new[]
+                {
+                    new { role = "system", content = system },
+                    new { role = "user", content = question }
+                }
+            };
+
+            using HttpResponseMessage response = await Http.PostAsJsonAsync(ChatUrl, body);
+            if (!response.IsSuccessStatusCode)
+            {
+                return null;
+            }
+
+            string json = await response.Content.ReadAsStringAsync();
+            using JsonDocument doc = JsonDocument.Parse(json);
+            string? answer = doc.RootElement.GetProperty("message").GetProperty("content").GetString();
+
+            return string.IsNullOrWhiteSpace(answer) ? null : answer.Trim();
+        }
+        catch
+        {
+            return null; // Ollama not running: the app shows the "contact the office" message instead
         }
     }
 

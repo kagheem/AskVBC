@@ -29,6 +29,12 @@ public class FaqService
                   ?? new List<FaqEntry>();
     }
 
+    // Finds a card by its Id number, or null if there is none
+    public FaqEntry? FindById(int id)
+    {
+        return Entries.FirstOrDefault(e => e.Id == id);
+    }
+
     // Finds the best card for the student's question, or null if nothing fits
     public FaqEntry? FindAnswer(string question)
     {
