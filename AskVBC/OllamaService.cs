@@ -1,33 +1,21 @@
-﻿using System.Net.Http.Json;
+﻿using System.Diagnostics;
+using System.Net.Http.Json;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 
 namespace AskVBC;
 
 // Talks to Ollama (the "kitchen") running on this computer
 public class OllamaService
 {
-    private static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
-    private const string ChatUrl = "http://localhost:11434/api/chat";
-    private const string ModelName = "qwen3.5:4b";
+    // Each request has its own time limit (see TimeoutSeconds in appsettings.json)
+    private static readonly HttpClient Http = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
 
-    // Days and months: the AI must never add these unless they are in the FAQ text
-    private static readonly string[] RiskyWords =
-    {
-        "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
-        "january", "february", "march", "april", "june", "july", "august",
-        "september", "october", "november", "december",
-        "pirmadien", "antradien", "trečiadien", "ketvirtadien", "penktadien", "šeštadien", "sekmadien",
-        "sausio", "vasario", "kovo", "balandžio", "gegužės", "birželio", "liepos",
-        "rugpjūčio", "rugsėjo", "spalio", "lapkričio", "gruodžio"
-    };
+    private readonly AiProviderSettings _settings;
 
-    // If the AI says any of these, it is talking about our instructions: reject it
-    private static readonly string[] LeakedPhrases =
+    public OllamaService(AiProviderSettings settings)
     {
-        "the text", "the faq", "faq text", "provided text", "the provided",
-        "does not contain", "doesn't contain", "not mentioned", "as an ai", "i cannot", "i can't"
-    };
+        _settings = settings;
+    }
 
     // Rewrites the FAQ answer in a friendly way.
     // Returns null if Ollama is off, too slow, or the result looks unsafe.
@@ -46,7 +34,7 @@ public class OllamaService
 
             var body = new
             {
-                model = ModelName,
+                model = _settings.Model,
                 stream = false,
                 think = false,          // no long "Thinking..." section
                 keep_alive = "30m",     // keep the model loaded for 30 minutes
@@ -58,13 +46,14 @@ public class OllamaService
                 }
             };
 
-            using HttpResponseMessage response = await Http.PostAsJsonAsync(ChatUrl, body);
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(_settings.TimeoutSeconds));
+            using HttpResponseMessage response = await Http.PostAsJsonAsync(_settings.Url, body, timeout.Token);
             if (!response.IsSuccessStatusCode)
             {
                 return null;
             }
 
-            string json = await response.Content.ReadAsStringAsync();
+            string json = await response.Content.ReadAsStringAsync(timeout.Token);
             using JsonDocument doc = JsonDocument.Parse(json);
             string? answer = doc.RootElement.GetProperty("message").GetProperty("content").GetString();
 
@@ -73,59 +62,18 @@ public class OllamaService
                 return null;
             }
 
-            if (!LooksSafe(answer, faqAnswer, question))
+            if (!AnswerSafety.LooksSafe(answer, faqAnswer, question))
             {
                 return null;
             }
 
             return answer.Trim();
         }
-        catch
+        catch (Exception ex)
         {
             // Ollama not installed, not running, too slow, or a bad reply: use the plain FAQ answer
+            Debug.WriteLine("Ollama not used: " + ex.Message);
             return null;
         }
-    }
-
-    // The safety net: did the AI add anything that is not in the FAQ text?
-    private static bool LooksSafe(string answer, string faqAnswer, string question)
-    {
-        string answerLower = answer.ToLowerInvariant();
-        string sourceLower = (faqAnswer + " " + question).ToLowerInvariant();
-
-        // Much longer than the original: the AI added extra things
-        if (answer.Length > faqAnswer.Length * 1.6 + 40)
-        {
-            return false;
-        }
-
-        // The AI repeated our instructions
-        foreach (string phrase in LeakedPhrases)
-        {
-            if (answerLower.Contains(phrase))
-            {
-                return false;
-            }
-        }
-
-        // Every number in the AI answer must also be in the source
-        foreach (Match m in Regex.Matches(answerLower, @"\d+"))
-        {
-            if (!sourceLower.Contains(m.Value))
-            {
-                return false;
-            }
-        }
-
-        // No day or month names that are not in the source
-        foreach (string word in RiskyWords)
-        {
-            if (answerLower.Contains(word) && !sourceLower.Contains(word))
-            {
-                return false;
-            }
-        }
-
-        return true;
     }
 }

@@ -4,49 +4,459 @@
     "Topic": "Admissions",
     "QuestionEn": "Which documents do I need for admission?",
     "QuestionLt": "Kokių dokumentų reikia stojant?",
-    "AnswerEn": "The full document checklist is on the VBC website in the Admissions section. If you are not sure about your case, please contact the Admissions office.",
-    "AnswerLt": "Pilną dokumentų sąrašą rasite VBC svetainėje, skyriuje Priėmimas. Jei abejojate dėl savo atvejo, kreipkitės į Priėmimo skyrių.",
-    "Keywords": [ "admission", "documents", "apply", "application", "stojimas", "dokumentai", "stoti" ],
-    "Contact": "Admissions office: [email to be added]"
+    "AnswerEn": "International applicants need a secondary education certificate or diploma translated into English, its recognition by SKVC, and proof of English at B2 level or higher. For the Lithuanian admission you need the application form, a copy of your passport or ID card, your school-leaving certificate with its supplement, and proof of the 75 EUR registration payment. Questions: admission@studybusiness.eu.",
+    "AnswerLt": "Stojant į studijas lietuvių kalba reikia registracijos formos, paso ar asmens tapatybės kortelės kopijos, brandos atestato ir jo priedo kopijų bei 75 Eur registracijos įmokos patvirtinimo. Baigusiems mokyklą užsienyje reikia ir SKVC pažymos. Klausimai: priemimas@kolegija.lt.",
+    "Keywords": [ "documents", "document", "papers", "certificate", "dokumentai", "dokumentu", "dokumentus", "atestatas", "atestato" ],
+    "Contact": "International admissions: admission@studybusiness.eu, +370 603 83 398. Lithuanian admissions: priemimas@kolegija.lt"
   },
   {
     "Id": 2,
     "Topic": "Visa",
     "QuestionEn": "How do I extend my residence permit?",
     "QuestionLt": "Kaip pratęsti leidimą gyventi?",
-    "AnswerEn": "You should start the extension well before your permit expires. The International Office can explain the steps and help you.",
-    "AnswerLt": "Pratęsimo procesą reikia pradėti gerokai prieš leidimo galiojimo pabaigą. Tarptautinis skyrius paaiškins žingsnius ir padės.",
-    "Keywords": [ "residence", "permit", "visa", "extend", "renew", "leidimas", "gyventi", "viza", "pratesti" ],
-    "Contact": "International Office: [email to be added]"
+    "AnswerEn": "Start the extension well before your permit expires. Applications are handled by the Migration Department (www.migracija.lt). For help with the steps, contact the Study Coordinator for International students: urte.malisauskaite@kolegija.lt.",
+    "AnswerLt": "Pratęsimą pradėkite gerokai prieš baigiantis leidimo galiojimui. Prašymus nagrinėja Migracijos departamentas (www.migracija.lt). Dėl pagalbos kreipkitės į tarptautinių studentų studijų koordinatorę: urte.malisauskaite@kolegija.lt.",
+    "Keywords": [ "residence", "permit", "trp", "extend", "renew", "expires", "migration", "leidimas", "leidima", "pratesti", "migracija" ],
+    "Contact": "Study Coordinator for International students: urte.malisauskaite@kolegija.lt"
   },
   {
     "Id": 3,
     "Topic": "Exams",
     "QuestionEn": "When does the exam session start?",
     "QuestionLt": "Kada prasideda egzaminų sesija?",
-    "AnswerEn": "The exam session dates are published in the VBC study calendar.",
-    "AnswerLt": "Egzaminų sesijos datos skelbiamos VBC studijų kalendoriuje.",
-    "Keywords": [ "exam", "exams", "session", "calendar", "egzaminai", "sesija", "kalendorius" ],
-    "Contact": "Study Department: [email to be added]"
+    "AnswerEn": "In 2026/2027 the winter exam session is 4-22 January 2027 and the summer session is 24 May - 11 June 2027. Exceptions: 2nd-year students admitted in autumn have their spring session on 12-23 April 2027, and 2nd-year students admitted in spring had their session in November 2026. Full schedule: www.kolegija.lt/en/academic-calendar.",
+    "AnswerLt": "2026-2027 m. m. žiemos egzaminų sesija vyksta 2027 m. sausio 4-22 d., vasaros sesija - 2027 m. gegužės 24 - birželio 11 d. Išimtys: rudenį įstojusių antrakursių pavasario sesija vyksta 2027 m. balandžio 12-23 d., o pavasarį įstojusių antrakursių sesija vyko 2026 m. lapkritį. Visas grafikas: www.kolegija.lt/studentams/studiju-grafikai.",
+    "Keywords": [ "exam", "exams", "examination", "session", "egzaminai", "egzaminu", "egzaminas", "sesija", "sesijos" ],
+    "Contact": "Studies Department: info@kolegija.lt"
   },
   {
     "Id": 4,
     "Topic": "Timetable",
     "QuestionEn": "Where can I see my timetable?",
     "QuestionLt": "Kur galiu rasti savo tvarkaraštį?",
-    "AnswerEn": "Your timetable is published on the VBC website. Check it regularly, because changes can happen.",
-    "AnswerLt": "Tvarkaraštis skelbiamas VBC svetainėje. Tikrinkite jį reguliariai, nes pakeitimų pasitaiko.",
-    "Keywords": [ "timetable", "schedule", "classes", "lessons", "tvarkarastis", "paskaitos" ],
-    "Contact": "Study Department: [email to be added]"
+    "AnswerEn": "Please use your Moodle platform (mano.kolegija.lt) to see your timetable, or ask the administration for more information: info@kolegija.lt.",
+    "AnswerLt": "Tvarkaraštį rasite savo Moodle aplinkoje (mano.kolegija.lt). Daugiau informacijos teiraukitės administracijoje: info@kolegija.lt.",
+    "Keywords": [ "timetable", "timetables", "schedule", "classes", "tvarkarastis", "tvarkarasti", "tvarkarascio", "tvarkarasciai" ],
+    "Contact": "Studies Department: info@kolegija.lt"
   },
   {
     "Id": 5,
     "Topic": "Admissions",
     "QuestionEn": "How do I pay my tuition fee?",
     "QuestionLt": "Kaip sumokėti mokestį už studijas?",
-    "AnswerEn": "Information about the fee amount and payment methods is on the VBC website. For questions about your own account, contact the Finance office.",
-    "AnswerLt": "Informaciją apie mokesčio dydį ir apmokėjimo būdus rasite VBC svetainėje. Dėl savo sąskaitos kreipkitės į Finansų skyrių.",
-    "Keywords": [ "tuition", "fee", "pay", "payment", "mokestis", "moketi", "apmokejimas" ],
-    "Contact": "Finance office: [email to be added]"
+    "AnswerEn": "From outside the euro zone, VBC recommends paying through Flywire. From the euro zone you can pay by bank transfer. Write your name, surname and study programme as the purpose of payment. The bank details are on www.kolegija.lt/en/fees. Questions: buhalterija@kolegija.lt.",
+    "AnswerLt": "Už studijas galite sumokėti banko pavedimu, o iš ne euro zonos šalių rekomenduojama naudoti Flywire. Mokėjimo paskirtyje nurodykite vardą, pavardę ir studijų programą. Banko rekvizitai skelbiami www.kolegija.lt/en/fees. Klausimai: buhalterija@kolegija.lt.",
+    "Keywords": [ "pay", "paying", "payment", "transfer", "flywire", "bank", "iban", "sumoketi", "moketi", "apmoketi", "apmokejimas", "mokejimas", "pavedimas", "tuition", "fee", "mokesti", "mokestis" ],
+    "Contact": "Finance Department: buhalterija@kolegija.lt"
+  },
+  {
+    "Id": 6,
+    "Topic": "Admissions",
+    "QuestionEn": "How much is the tuition fee?",
+    "QuestionLt": "Kiek kainuoja studijos?",
+    "AnswerEn": "For 2026/2027, business programmes taught in English cost 1900 EUR per semester (3800 EUR per year) and IT programmes 2250 EUR per semester (4500 EUR per year). Taught in Lithuanian, business programmes cost 1300 EUR and IT programmes 1550 EUR per semester.",
+    "AnswerLt": "Studijos lietuvių kalba: verslo programos kainuoja 1300 Eur, informatikos programos - 1550 Eur už semestrą. Studijos anglų kalba: verslo programos kainuoja 1900 Eur, informatikos programos - 2250 Eur už semestrą.",
+    "Keywords": [ "tuition", "fee", "fees", "cost", "costs", "price", "much", "kainuoja", "kaina", "kainos", "kainas", "mokestis" ],
+    "Contact": "Finance Department: buhalterija@kolegija.lt"
+  },
+  {
+    "Id": 7,
+    "Topic": "Admissions",
+    "QuestionEn": "How much is the application fee?",
+    "QuestionLt": "Koks yra registracijos mokestis?",
+    "AnswerEn": "The application fee for international students is 200 EUR and it is non-refundable. It covers document legalization and help with the temporary residence permit application. For the Lithuanian admission the registration fee is 75 EUR.",
+    "AnswerLt": "Stojant į studijas lietuvių kalba registracijos įmoka yra 75 Eur. Tarptautiniams studentams stojimo mokestis yra 200 Eur, jis negrąžinamas ir apima dokumentų legalizavimą bei pagalbą dėl leidimo laikinai gyventi.",
+    "Keywords": [ "application", "registration", "fee", "registracijos", "imoka", "stojimo", "mokestis", "much" ],
+    "Contact": "International admissions: admission@studybusiness.eu, +370 603 83 398. Lithuanian admissions: priemimas@kolegija.lt"
+  },
+  {
+    "Id": 8,
+    "Topic": "Admissions",
+    "QuestionEn": "What are the entry requirements?",
+    "QuestionLt": "Kokie yra stojimo reikalavimai?",
+    "AnswerEn": "International applicants need finished secondary education with an average of at least 60%, English at 70% or more, and one more subject at 70% or more: Mathematics for IT programmes, or Mathematics, Geography, Biology or Economics for business programmes. You also need English at B2 level and an admission interview.",
+    "AnswerLt": "Lietuvos abiturientams reikia vidurinio išsilavinimo ir išlaikytų valstybinių brandos egzaminų; tikslūs reikalavimai priklauso nuo mokyklos baigimo metų. Juos rasite www.kolegija.lt/priemimas arba teiraukitės priemimas@kolegija.lt.",
+    "Keywords": [ "stojimo", "requirements", "requirement", "eligible", "qualify", "average", "reikalavimai", "reikalavimus", "konkursinis", "balas" ],
+    "Contact": "International admissions: admission@studybusiness.eu, +370 603 83 398. Lithuanian admissions: priemimas@kolegija.lt"
+  },
+  {
+    "Id": 9,
+    "Topic": "Admissions",
+    "QuestionEn": "What level of English do I need?",
+    "QuestionLt": "Kokio anglų kalbos lygio reikia?",
+    "AnswerEn": "You need English at B2 level or higher. You can prove it with, for example, IELTS Academic 5.5-6.5, TOEFL iBT 60, TOEIC 785, Cambridge B2 First or Pearson Level 3. The full list is on the Admission page: www.kolegija.lt/en/for-applicants/admission.",
+    "AnswerLt": "Studijoms anglų kalba reikia B2 ar aukštesnio lygio. Jį galite įrodyti, pavyzdžiui, IELTS Academic 5.5-6.5, TOEFL iBT 60, TOEIC 785, Cambridge B2 First arba Pearson Level 3. Visas sąrašas: www.kolegija.lt/en/for-applicants/admission.",
+    "Keywords": [ "english", "ielts", "toefl", "toeic", "pearson", "cambridge", "language", "level", "anglu", "kalbos", "lygis", "lygio" ],
+    "Contact": "International admissions: admission@studybusiness.eu, +370 603 83 398. Lithuanian admissions: priemimas@kolegija.lt"
+  },
+  {
+    "Id": 10,
+    "Topic": "Admissions",
+    "QuestionEn": "What is SKVC and how long does it take?",
+    "QuestionLt": "Kas yra SKVC ir kiek trunka vertinimas?",
+    "AnswerEn": "SKVC is the Lithuanian centre that checks whether your foreign school documents allow you to study here. It is required for all international students and takes from 40 working days, longer in summer. You can start it at the same time as your VBC application. More: www.skvc.lt.",
+    "AnswerLt": "SKVC yra centras, vertinantis užsienyje įgytą išsilavinimą. Vertinimas būtinas baigusiems mokyklą užsienyje ir trunka nuo 40 darbo dienų, vasarą ilgiau. Jį galite pradėti kartu su prašymu studijuoti VVK. Daugiau: www.skvc.lt.",
+    "Keywords": [ "skvc", "recognition", "recognized", "evaluation", "pripazinimas", "vertinimas" ],
+    "Contact": "International admissions: admission@studybusiness.eu, +370 603 83 398. Lithuanian admissions: priemimas@kolegija.lt"
+  },
+  {
+    "Id": 11,
+    "Topic": "Admissions",
+    "QuestionEn": "What are the application deadlines?",
+    "QuestionLt": "Iki kada galima teikti prašymus?",
+    "AnswerEn": "VBC has two intakes per year for international students. For 2026/2027, applications for the September 2026 start were open until 1 June 2026, and for the 1 February 2027 start from 1 July to 1 October 2026. For the next dates, contact admission@studybusiness.eu.",
+    "AnswerLt": "Tarptautiniai studentai priimami du kartus per metus. 2026-2027 m. m. prašymai studijoms nuo 2026 m. rugsėjo priimti iki 2026 m. birželio 1 d., o studijoms nuo 2027 m. vasario 1 d. - nuo 2026 m. liepos 1 d. iki spalio 1 d. Dėl kitų datų rašykite priemimas@kolegija.lt.",
+    "Keywords": [ "deadline", "deadlines", "apply", "applications", "intake", "intakes", "admission", "prasymus", "prasymas", "terminai", "stoti", "stojimas", "priemimas" ],
+    "Contact": "International admissions: admission@studybusiness.eu, +370 603 83 398. Lithuanian admissions: priemimas@kolegija.lt"
+  },
+  {
+    "Id": 12,
+    "Topic": "Admissions",
+    "QuestionEn": "Is there an entrance exam or interview?",
+    "QuestionLt": "Ar yra stojamasis egzaminas arba pokalbis?",
+    "AnswerEn": "There is no entrance exam. International applicants have an admission interview with a VBC admissions officer, where your identity is checked. You should be able to explain why you chose your study programme.",
+    "AnswerLt": "Stojamojo egzamino nėra. Tarptautiniai studentai dalyvauja priėmimo pokalbyje, kurio metu patikrinama tapatybė. Reikėtų paaiškinti, kodėl pasirinkote studijų programą.",
+    "Keywords": [ "entrance", "entry", "interview", "stojamasis", "pokalbis", "pokalbio", "exam", "egzaminas" ],
+    "Contact": "International admissions: admission@studybusiness.eu, +370 603 83 398. Lithuanian admissions: priemimas@kolegija.lt"
+  },
+  {
+    "Id": 13,
+    "Topic": "Admissions",
+    "QuestionEn": "Which study programmes can I choose?",
+    "QuestionLt": "Kokias studijų programas galiu rinktis?",
+    "AnswerEn": "Business: Business Management and Marketing, International E-Business and Commerce, International Hospitality Management, Business Development and Entrepreneurship, Wellness and Sports Business, Food Business and Nutrition Culture. IT: Programming and Internet Technologies, Artificial Intelligence Technologies, Cyber Security Technologies, Media Technologies, Game Development. Studies last 3 years. Check www.kolegija.lt/en/study-programmes for the programmes open now.",
+    "AnswerLt": "Verslas: verslo vadyba ir marketingas, tarptautinis e. verslas ir komercija, tarptautinio svetingumo vadyba, verslo plėtra ir antreprenerystė, sveikatingumo ir sporto verslas, maisto verslas ir mitybos kultūra. Informatika: programavimas ir internetinės technologijos, dirbtinio intelekto, kibernetinio saugumo ir medijų technologijos, žaidimų kūrimas. Studijos trunka 3 metus. Visas sąrašas: www.kolegija.lt/priemimas.",
+    "Keywords": [ "programme", "programmes", "program", "programs", "bachelor", "degree", "marketing", "programming", "hospitality", "cyber", "game", "media", "programas", "programos", "programa", "programavimas", "zaidimu", "kibernetinio", "specialybes" ],
+    "Contact": "International admissions: admission@studybusiness.eu, +370 603 83 398. Lithuanian admissions: priemimas@kolegija.lt"
+  },
+  {
+    "Id": 14,
+    "Topic": "Admissions",
+    "QuestionEn": "Can I study online?",
+    "QuestionLt": "Ar galiu studijuoti nuotoliniu būdu?",
+    "AnswerEn": "Programmes taught in English are not fully online, although some subjects may be taught remotely. Some programmes taught in Lithuanian have a remote schedule on weekday evenings and Saturdays, with some classes at the College.",
+    "AnswerLt": "Taip, dalis programų lietuvių kalba turi nuotolinį tvarkaraštį: užsiėmimai vyksta darbo dienų vakarais ir šeštadieniais, o dalis - Kolegijoje. Programos anglų kalba nėra visiškai nuotolinės.",
+    "Keywords": [ "online", "distance", "remote", "remotely", "evening", "nuotolinis", "nuotolines", "nuotoliniu", "nuotoliu", "vakarais" ],
+    "Contact": "International admissions: admission@studybusiness.eu, +370 603 83 398. Lithuanian admissions: priemimas@kolegija.lt"
+  },
+  {
+    "Id": 15,
+    "Topic": "Admissions",
+    "QuestionEn": "Can I get a refund?",
+    "QuestionLt": "Ar galima susigrąžinti sumokėtus pinigus?",
+    "AnswerEn": "The application fee is non-refundable. The tuition fee may be refunded if your study (D) visa is refused for reasons you are not responsible for. In that case, fill in a refund request form and submit it to the College.",
+    "AnswerLt": "Stojimo mokestis negrąžinamas. Mokestis už studijas gali būti grąžintas, jei nacionalinė (D) viza neišduota ne dėl jūsų kaltės. Tokiu atveju užpildykite grąžinimo prašymą ir pateikite jį Kolegijai.",
+    "Keywords": [ "refund", "refunds", "refunded", "money", "grazinti", "grazinimas", "susigrazinti", "pinigus" ],
+    "Contact": "Finance Department: buhalterija@kolegija.lt"
+  },
+  {
+    "Id": 16,
+    "Topic": "Admissions",
+    "QuestionEn": "Are there scholarships or tuition discounts?",
+    "QuestionLt": "Ar yra stipendijų arba nuolaidų studijoms?",
+    "AnswerEn": "Yes. VBC students can compete for a 20%, 30% or 50% tuition discount for one semester. You need no academic debts, a semester average of at least 8.5, and achievements in research, representing the College, leadership or volunteering. Deadlines are given in each competition announcement.",
+    "AnswerLt": "Taip. VVK studentai konkurso būdu gali gauti 20%, 30% arba 50% nuolaidą vieno semestro studijų kainai. Reikia neturėti akademinių skolų, semestro vidurkio ne mažesnio kaip 8,5 ir pasiekimų. Apie paskolas ir socialines stipendijas: www.kolegija.lt/finansavimas.",
+    "Keywords": [ "scholarship", "scholarships", "discount", "discounts", "funding", "stipendija", "stipendijos", "stipendiju", "nuolaida", "nuolaidos", "paskola", "finansavimas" ],
+    "Contact": "Finance Department: buhalterija@kolegija.lt"
+  },
+  {
+    "Id": 17,
+    "Topic": "Visa",
+    "QuestionEn": "How does VBC help with my visa?",
+    "QuestionLt": "Kaip VVK padeda gauti vizą?",
+    "AnswerEn": "The College guides you through the visa application, gives consultations, and issues a mediation letter and other documents for the embassy. Contact: admission@studybusiness.eu.",
+    "AnswerLt": "Kolegija konsultuoja viso vizos gavimo proceso metu ir išduoda tarpininkavimo raštą bei kitus ambasadai reikalingus dokumentus. Kontaktas: admission@studybusiness.eu.",
+    "Keywords": [ "visa", "embassy", "mediation", "letter", "viza", "vizos", "vizai", "ambasada" ],
+    "Contact": "International admissions: admission@studybusiness.eu, +370 603 83 398. Lithuanian admissions: priemimas@kolegija.lt"
+  },
+  {
+    "Id": 18,
+    "Topic": "Visa",
+    "QuestionEn": "Can I work while studying?",
+    "QuestionLt": "Ar galiu dirbti studijuodamas?",
+    "AnswerEn": "With a temporary residence permit you can work 20 hours per week. First-year students with a study (D) visa cannot work. Rules can change, so check with the Migration Department (www.migracija.lt).",
+    "AnswerLt": "Turėdami leidimą laikinai gyventi, tarptautiniai studentai gali dirbti 20 valandų per savaitę. Pirmakursiai su nacionaline (D) viza dirbti negali. Taisyklės gali keistis, todėl pasitikrinkite Migracijos departamente (www.migracija.lt).",
+    "Keywords": [ "work", "dirbti", "darbas", "darba", "visa", "studying" ],
+    "Contact": "Study Coordinator for International students: urte.malisauskaite@kolegija.lt"
+  },
+  {
+    "Id": 19,
+    "Topic": "Visa",
+    "QuestionEn": "Can I stay in Lithuania after graduation?",
+    "QuestionLt": "Ar galiu likti Lietuvoje baigęs studijas?",
+    "AnswerEn": "Yes. New graduates can apply for a one-year temporary residence permit to look for a job. You apply for it yourself, as the College does not mediate. If you find a job, your employer can request a work visa. Check the current rules at www.migracija.lt.",
+    "AnswerLt": "Taip. Ką tik baigę absolventai gali prašyti vienerių metų leidimo laikinai gyventi darbo paieškai. Prašymą teikiate patys, Kolegija netarpininkauja. Aktualias taisykles rasite www.migracija.lt.",
+    "Keywords": [ "graduation", "graduate", "graduating", "graduates", "stay", "remain", "baigus", "baiges", "absolventai", "likti" ],
+    "Contact": "Study Coordinator for International students: urte.malisauskaite@kolegija.lt"
+  },
+  {
+    "Id": 20,
+    "Topic": "Visa",
+    "QuestionEn": "How much money do I need to live in Vilnius?",
+    "QuestionLt": "Kiek pinigų reikia pragyventi Vilniuje?",
+    "AnswerEn": "VBC advises having 700-900 EUR per month for housing, food, transport and other costs. For the residence permit, the official minimum in 2026 is 576.50 EUR per month. Check the current amount with the Migration Department.",
+    "AnswerLt": "VVK pataria turėti 700-900 Eur per mėnesį būstui, maistui, transportui ir kitoms išlaidoms. Leidimui laikinai gyventi 2026 m. oficialus minimumas yra 576,50 Eur per mėnesį. Aktualią sumą pasitikrinkite Migracijos departamente.",
+    "Keywords": [ "living", "expenses", "budget", "month", "monthly", "funds", "pragyvenimas", "pragyventi", "islaidos", "menesi", "money", "much", "pinigu", "vilnius", "vilniuje" ],
+    "Contact": "Study Coordinator for International students: urte.malisauskaite@kolegija.lt"
+  },
+  {
+    "Id": 21,
+    "Topic": "Visa",
+    "QuestionEn": "Do I need health insurance?",
+    "QuestionLt": "Ar man reikia sveikatos draudimo?",
+    "AnswerEn": "Yes. Students from outside the EU need valid health insurance for their whole stay. If you are from the EU, Iceland, Liechtenstein, Norway or Switzerland, the European Health Insurance Card covers state healthcare, but not private clinics.",
+    "AnswerLt": "Studentams iš ne ES šalių būtinas visą buvimo laiką galiojantis sveikatos draudimas. ES, Islandijos, Lichtenšteino, Norvegijos ir Šveicarijos piliečiams valstybines paslaugas dengia Europos sveikatos draudimo kortelė, bet privačių klinikų - ne.",
+    "Keywords": [ "health", "insurance", "medical", "doctor", "sveikatos", "draudimas", "draudimo", "gydytojas" ],
+    "Contact": "Study Coordinator for International students: urte.malisauskaite@kolegija.lt"
+  },
+  {
+    "Id": 22,
+    "Topic": "Exams",
+    "QuestionEn": "When are the exam retakes?",
+    "QuestionLt": "Kada vyksta egzaminų perlaikymas?",
+    "AnswerEn": "In 2026/2027, retakes of academic debts are on 25 January - 5 February 2027 and 14-30 June 2027. The dates differ for some 2nd-year students, so check your schedule: www.kolegija.lt/en/academic-calendar.",
+    "AnswerLt": "2026-2027 m. m. akademinės skolos likviduojamos 2027 m. sausio 25 - vasario 5 d. ir 2027 m. birželio 14-30 d. Kai kuriems antrakursiams datos skiriasi, todėl pasitikrinkite grafiką: www.kolegija.lt/studentams/studiju-grafikai.",
+    "Keywords": [ "retake", "retakes", "resit", "debt", "debts", "perlaikymas", "perlaikyti", "perlaikymai", "skolos", "skolas", "skola", "exam", "exams", "egzaminas", "egzamino", "egzamina", "egzaminu", "egzaminai" ],
+    "Contact": "Studies Department: info@kolegija.lt"
+  },
+  {
+    "Id": 23,
+    "Topic": "Exams",
+    "QuestionEn": "What happens if I fail an exam?",
+    "QuestionLt": "Kas bus, jei neišlaikysiu egzamino?",
+    "AnswerEn": "A failed exam becomes an academic debt, which you can retake in the retake period. The second attempt is an extra chance, and the third attempt is paid. All debts must be cleared before you defend your final thesis. Ask your study coordinator about your case.",
+    "AnswerLt": "Neišlaikytas egzaminas tampa akademine skola, kurią galite perlaikyti skolų likvidavimo laikotarpiu. Trečias bandymas yra mokamas. Visas skolas reikia likviduoti iki baigiamojo darbo gynimo. Dėl savo atvejo kreipkitės į studijų koordinatorę.",
+    "Keywords": [ "fail", "failed", "failing", "attempt", "neislaikiau", "neislaikysiu", "neislaikyti", "neislaikytas", "bandymas", "exam", "exams", "egzaminas", "egzamino", "egzamina", "egzaminu", "egzaminai" ],
+    "Contact": "Studies Department: info@kolegija.lt"
+  },
+  {
+    "Id": 24,
+    "Topic": "Exams",
+    "QuestionEn": "What is the pass mark?",
+    "QuestionLt": "Koks yra minimalus išlaikymo balas?",
+    "AnswerEn": "VBC uses a 10-point grading system. You pass a subject with a grade of at least 5.",
+    "AnswerLt": "VVK taiko 10 balų vertinimo sistemą. Dalykas išlaikytas, jei įvertinimas yra ne mažesnis kaip 5.",
+    "Keywords": [ "pass", "mark", "grade", "grades", "grading", "points", "pazymys", "pazymiai", "ivertinimas", "balai", "balas", "islaikyti" ],
+    "Contact": "Studies Department: info@kolegija.lt"
+  },
+  {
+    "Id": 25,
+    "Topic": "Exams",
+    "QuestionEn": "What if I am ill on the exam day?",
+    "QuestionLt": "Ką daryti, jei susirgau prieš egzaminą?",
+    "AnswerEn": "If you cannot attend because of illness or another important reason, contact your study coordinator no later than 5 days before the exam to ask for another time. If you miss an exam without a justified reason, you are marked as absent.",
+    "AnswerLt": "Jei negalite dalyvauti dėl ligos ar kitos svarbios priežasties, ne vėliau kaip 5 dienos iki egzamino kreipkitės į studijų koordinatorę dėl kito laiko. Neatvykus be pateisinamos priežasties, pažymima, kad neatvykote.",
+    "Keywords": [ "ill", "sick", "illness", "miss", "missed", "postpone", "serga", "susirgau", "liga", "ligos", "neatvykti", "praleisti", "exam", "exams", "egzaminas", "egzamino", "egzamina", "egzaminu", "egzaminai" ],
+    "Contact": "Studies Department: info@kolegija.lt"
+  },
+  {
+    "Id": 26,
+    "Topic": "Exams",
+    "QuestionEn": "How do I appeal a grade?",
+    "QuestionLt": "Kaip apskųsti pažymį?",
+    "AnswerEn": "If you disagree with an exam grade, send a reasoned request to the Appeal Commission within 3 days after the results are announced. The appeals procedure is on www.kolegija.lt/en/study-organization.",
+    "AnswerLt": "Jei nesutinkate su egzamino įvertinimu, per 3 dienas nuo rezultatų paskelbimo pateikite motyvuotą prašymą Apeliacinei komisijai. Tvarka skelbiama www.kolegija.lt/studentams/studiju-organizavimas.",
+    "Keywords": [ "appeal", "appeals", "disagree", "unfair", "complain", "apeliacija", "apeliacijos", "apskusti", "nesutinku", "grade", "pazymi", "pazymys" ],
+    "Contact": "Studies Department: info@kolegija.lt"
+  },
+  {
+    "Id": 27,
+    "Topic": "Exams",
+    "QuestionEn": "When are the final thesis defences?",
+    "QuestionLt": "Kada vyksta baigiamųjų darbų gynimai?",
+    "AnswerEn": "For students admitted in autumn: preliminary defences are 17-24 May 2027, public defences 7-18 June 2027 and diploma awards 25 June - 2 July 2027. For students admitted in spring: public defences are 11-22 January 2027 and diploma awards 25 January - 5 February 2027.",
+    "AnswerLt": "Įstojusiems rudenį: pirminiai gynimai 2027 m. gegužės 17-24 d., vieši gynimai birželio 7-18 d., diplomų įteikimas birželio 25 - liepos 2 d. Įstojusiems pavasarį: vieši gynimai 2027 m. sausio 11-22 d., diplomų įteikimas sausio 25 - vasario 5 d.",
+    "Keywords": [ "thesis", "defence", "defense", "defences", "diploma", "ceremony", "baigiamasis", "baigiamojo", "baigiamuju", "gynimas", "gynimai", "diplomas", "diplomu" ],
+    "Contact": "Studies Department: info@kolegija.lt"
+  },
+  {
+    "Id": 28,
+    "Topic": "Timetable",
+    "QuestionEn": "What time do lectures start and end?",
+    "QuestionLt": "Kada prasideda ir baigiasi paskaitos?",
+    "AnswerEn": "1st lecture 09:00-10:30, 2nd lecture 10:45-12:15, lunch break 12:15-13:00, 3rd lecture 13:00-14:30, 4th lecture 14:45-16:15, 5th lecture 16:30-18:00.",
+    "AnswerLt": "1 paskaita 09:00-10:30, 2 paskaita 10:45-12:15, pietų pertrauka 12:15-13:00, 3 paskaita 13:00-14:30, 4 paskaita 14:45-16:15, 5 paskaita 16:30-18:00.",
+    "Keywords": [ "lecture", "lectures", "lunch", "break", "time", "paskaita", "paskaitos", "paskaitu", "pertrauka", "laikas", "start" ],
+    "Contact": "Studies Department: info@kolegija.lt"
+  },
+  {
+    "Id": 29,
+    "Topic": "Timetable",
+    "QuestionEn": "When are the holidays?",
+    "QuestionLt": "Kada yra atostogos?",
+    "AnswerEn": "In 2026/2027, winter holidays are 21 December 2026 - 3 January 2027, spring holidays 29 March - 4 April 2027 and summer holidays 1 July - 31 August 2027.",
+    "AnswerLt": "2026-2027 m. m. žiemos atostogos yra 2026 m. gruodžio 21 - 2027 m. sausio 3 d., pavasario atostogos - 2027 m. kovo 29 - balandžio 4 d., vasaros atostogos - 2027 m. liepos 1 - rugpjūčio 31 d.",
+    "Keywords": [ "holiday", "holidays", "vacation", "christmas", "easter", "atostogos", "atostogu", "kaledos" ],
+    "Contact": "Studies Department: info@kolegija.lt"
+  },
+  {
+    "Id": 30,
+    "Topic": "Timetable",
+    "QuestionEn": "When does the semester start and end?",
+    "QuestionLt": "Kada prasideda ir baigiasi semestras?",
+    "AnswerEn": "In 2026/2027, the autumn semester is 1 September 2026 - 31 January 2027 and the spring semester is 1 February - 30 June 2027. Spring lectures start on 1 February 2027, or on 8 February 2027 for new students.",
+    "AnswerLt": "2026-2027 m. m. rudens semestras yra 2026 m. rugsėjo 1 - 2027 m. sausio 31 d., pavasario semestras - 2027 m. vasario 1 - birželio 30 d. Pavasario paskaitos prasideda 2027 m. vasario 1 d., naujiems studentams - vasario 8 d.",
+    "Keywords": [ "start", "semester", "semesters", "calendar", "semestras", "semestro", "semestrai", "kalendorius", "grafikas" ],
+    "Contact": "Studies Department: info@kolegija.lt"
+  },
+  {
+    "Id": 31,
+    "Topic": "Timetable",
+    "QuestionEn": "Is attendance mandatory?",
+    "QuestionLt": "Ar privaloma lankyti paskaitas?",
+    "AnswerEn": "Yes. Full-time students must attend lectures and practical classes. A student who does not attend at least one-third of the scheduled lectures can be removed from the student list.",
+    "AnswerLt": "Taip. Nuolatinių studijų studentai privalo lankyti paskaitas ir praktinius užsiėmimus. Studentas, nelankantis bent trečdalio numatytų paskaitų, gali būti išbrauktas iš studentų sąrašų.",
+    "Keywords": [ "attendance", "attend", "absent", "mandatory", "skip", "lankomumas", "lankyti", "privaloma", "nelankyti", "lecture", "lectures", "paskaitas", "paskaitos" ],
+    "Contact": "Studies Department: info@kolegija.lt"
+  },
+  {
+    "Id": 32,
+    "Topic": "Timetable",
+    "QuestionEn": "Can I take an academic leave?",
+    "QuestionLt": "Ar galiu išeiti akademinių atostogų?",
+    "AnswerEn": "Yes. You can ask for academic leave for up to one academic year, and no more than twice during your studies. You must have completed the first semester, except in cases of illness, pregnancy or parental leave. Contact: info@kolegija.lt.",
+    "AnswerLt": "Taip. Akademinių atostogų galima prašyti ne ilgiau kaip vieniems mokslo metams ir ne daugiau kaip du kartus per studijas. Reikia būti baigus pirmą semestrą, išskyrus ligos, nėštumo ar vaiko priežiūros atvejus. Kontaktas: info@kolegija.lt.",
+    "Keywords": [ "academic", "leave", "pause", "suspend", "interrupt", "akademines", "akademiniu", "sustabdyti", "nutraukti", "atostogos", "atostogu" ],
+    "Contact": "Studies Department: info@kolegija.lt"
+  },
+  {
+    "Id": 33,
+    "Topic": "Campus",
+    "QuestionEn": "Where can I live as a student?",
+    "QuestionLt": "Kur gali gyventi studentai?",
+    "AnswerEn": "VBC has no dormitory of its own. Its accommodation partner is NAU Campus at Vytenio st. 9, with one-year contracts from 230 to 518 EUR per month depending on the room, plus a deposit. Contact NAU Campus: info@naucampus.com, WhatsApp +370 648 45345. You can also search on Aruodas or Domoplius.",
+    "AnswerLt": "VVK savo bendrabučio neturi. Apgyvendinimo partneris yra NAU Campus, Vytenio g. 9: sudarant metų sutartį kambarys kainuoja nuo 230 iki 518 Eur per mėnesį, taip pat reikia depozito. NAU Campus kontaktai: info@naucampus.com, WhatsApp +370 648 45345. Būsto galite ieškoti ir Aruodas ar Domoplius svetainėse.",
+    "Keywords": [ "accommodation", "dormitory", "dorm", "hostel", "housing", "room", "rent", "apartment", "flat", "live", "bendrabutis", "bendrabuti", "apgyvendinimas", "kambarys", "nuoma", "butas", "gyventi" ],
+    "Contact": "NAU Campus: info@naucampus.com, WhatsApp +370 648 45345"
+  },
+  {
+    "Id": 34,
+    "Topic": "Campus",
+    "QuestionEn": "When is the library open?",
+    "QuestionLt": "Kada dirba biblioteka?",
+    "AnswerEn": "The library is open on Monday, Tuesday and Wednesday, 10:00-16:00, and closed on Thursday and Friday. It is at Vytenio st. 9, 3rd floor. Bring your student ID card. Contact: rita@kolegija.lt, +370 605 27 125.",
+    "AnswerLt": "Biblioteka dirba pirmadienį, antradienį ir trečiadienį 10:00-16:00, ketvirtadienį ir penktadienį nedirba. Adresas: Vytenio g. 9, 3 aukštas. Turėkite studento pažymėjimą. Kontaktai: rita@kolegija.lt, +370 605 27 125.",
+    "Keywords": [ "library", "libraries", "book", "books", "ebooks", "biblioteka", "bibliotekos", "knygos", "knygas", "knyga", "hours", "open" ],
+    "Contact": "Library: rita@kolegija.lt, +370 605 27 125"
+  },
+  {
+    "Id": 35,
+    "Topic": "Campus",
+    "QuestionEn": "How do I get a student card?",
+    "QuestionLt": "Kaip gauti studento pažymėjimą?",
+    "AnswerEn": "You can get the Lithuanian student card (LSP, www.lsp.lt) or the international ISIC card (www.isic.lt/en). For ISIC, ask the administration for a student confirmation letter and take it to the card office. The card gives discounts of up to 80% on city public transport and 50% on intercity transport.",
+    "AnswerLt": "Galite gauti Lietuvos studento pažymėjimą (LSP, www.lsp.lt) arba tarptautinį ISIC (www.isic.lt). LSP suteikia iki 80% nuolaidą miesto ir 50% nuolaidą tarpmiestiniam viešajam transportui. Ištęstinių studijų studentams transporto lengvatos netaikomos.",
+    "Keywords": [ "card", "isic", "lsp", "transport", "bus", "pazymejimas", "pazymejima", "pazymejimo", "transportas", "autobusas", "student" ],
+    "Contact": "Studies Department: info@kolegija.lt"
+  },
+  {
+    "Id": 36,
+    "Topic": "Campus",
+    "QuestionEn": "How do I activate my VBC email?",
+    "QuestionLt": "Kaip aktyvuoti VVK el. paštą?",
+    "AnswerEn": "When your College email is created, you get an automatic message at the email address from your study contract. Activate the account within 48 hours of that message. If it does not work, contact info@kolegija.lt.",
+    "AnswerLt": "Sukūrus Kolegijos el. paštą, gausite automatinį pranešimą studijų sutartyje nurodytu el. pašto adresu. Paskyrą aktyvuokite per 48 valandas nuo pranešimo gavimo. Jei nepavyksta, rašykite info@kolegija.lt.",
+    "Keywords": [ "email", "mail", "activate", "account", "gmail", "pastas", "pasta", "pasto", "aktyvuoti", "paskyra" ],
+    "Contact": "Studies Department: info@kolegija.lt"
+  },
+  {
+    "Id": 37,
+    "Topic": "Campus",
+    "QuestionEn": "How do I use Moodle?",
+    "QuestionLt": "Kaip naudotis Moodle?",
+    "AnswerEn": "Your timetable and course information are on your Moodle platform: mano.kolegija.lt. If you cannot log in or need more information, ask the administration: info@kolegija.lt.",
+    "AnswerLt": "Tvarkaraštis ir studijų dalykų informacija yra jūsų Moodle aplinkoje: mano.kolegija.lt. Jei nepavyksta prisijungti ar reikia daugiau informacijos, kreipkitės į administraciją: info@kolegija.lt.",
+    "Keywords": [ "moodle", "login", "password", "platform", "vle", "materials", "homework", "prisijungti", "prisijungimas", "slaptazodis", "aplinka" ],
+    "Contact": "Studies Department: info@kolegija.lt"
+  },
+  {
+    "Id": 38,
+    "Topic": "Campus",
+    "QuestionEn": "Is there Wi-Fi at the College?",
+    "QuestionLt": "Ar Kolegijoje yra Wi-Fi?",
+    "AnswerEn": "Yes. The student network is called VVK_Stud. Ask the staff for the password.",
+    "AnswerLt": "Taip. Studentų tinklas vadinasi VVK_Stud. Slaptažodžio teiraukitės darbuotojų.",
+    "Keywords": [ "wifi", "wi", "fi", "internet", "network", "internetas", "interneto", "tinklas", "password" ],
+    "Contact": "Studies Department: info@kolegija.lt"
+  },
+  {
+    "Id": 39,
+    "Topic": "Campus",
+    "QuestionEn": "How can I join Erasmus+?",
+    "QuestionLt": "Kaip dalyvauti Erasmus+ programoje?",
+    "AnswerEn": "Full-time students and recent graduates can apply. Selection is twice a year: October-November and March-April. Study exchanges last 3-12 months and internships 2-12 months. Contact the Erasmus+ coordinator: lina.janionyte@kolegija.lt.",
+    "AnswerLt": "Dalyvauti gali nuolatinių studijų studentai ir neseniai studijas baigę absolventai. Atranka vyksta du kartus per metus: spalio-lapkričio ir kovo-balandžio mėnesiais. Studijos trunka 3-12 mėnesių, praktika 2-12 mėnesių. Koordinatorė: lina.janionyte@kolegija.lt.",
+    "Keywords": [ "erasmus", "join", "dalyvauti", "exchange", "abroad", "mobility", "mainai", "mainu", "uzsienyje" ],
+    "Contact": "Erasmus+ Coordinator: lina.janionyte@kolegija.lt"
+  },
+  {
+    "Id": 40,
+    "Topic": "Campus",
+    "QuestionEn": "How much is the Erasmus+ grant?",
+    "QuestionLt": "Kokio dydžio yra Erasmus+ stipendija?",
+    "AnswerEn": "For studies in 2026/2027 the grant is 674 EUR per month for country groups I and II, 606 EUR for group III, and 700-800 EUR for partner countries. It covers part of your costs, and you still pay your VBC tuition fee. Country list: www.kolegija.lt/en/erasmus-for-students.",
+    "AnswerLt": "2026-2027 m. m. studijoms skiriama 674 Eur per mėnesį I ir II grupės šalyse, 606 Eur III grupės šalyse ir 700-800 Eur šalyse partnerėse. Stipendija dengia dalį išlaidų, o mokestį už studijas VVK vis tiek mokate. Šalių sąrašas: www.kolegija.lt/erasmus-studentams.",
+    "Keywords": [ "erasmus", "grant", "stipendija", "dydzio", "dotacija" ],
+    "Contact": "Erasmus+ Coordinator: lina.janionyte@kolegija.lt"
+  },
+  {
+    "Id": 41,
+    "Topic": "Campus",
+    "QuestionEn": "How do I find an internship or a job?",
+    "QuestionLt": "Kaip rasti praktiką arba darbą?",
+    "AnswerEn": "You can use the VBC internship offers, get help from its partner companies, or find a place yourself. Offers are on www.kolegija.lt/en/career-center. Contact the Career Center: agne.chushak@kolegija.lt.",
+    "AnswerLt": "Galite naudotis VVK praktikų pasiūlymais, socialinių partnerių pagalba arba vietą susirasti patys. Pasiūlymus rasite www.kolegija.lt/studentams/karjeros-centras. Karjeros centras: agne.chushak@kolegija.lt.",
+    "Keywords": [ "rasti", "darba", "find", "internship", "internships", "job", "jobs", "career", "practice", "vacancy", "praktika", "praktikos", "praktikai", "karjera", "karjeros", "darbo" ],
+    "Contact": "Career Center: agne.chushak@kolegija.lt"
+  },
+  {
+    "Id": 42,
+    "Topic": "Campus",
+    "QuestionEn": "Where can I get emotional support?",
+    "QuestionLt": "Kur gauti psichologinę pagalbą?",
+    "AnswerEn": "You can call the Youth Line for free emotional support 24/7: +370 800 28888. More ways to get help are on tuesi.lt. If anyone is in danger, call 112.",
+    "AnswerLt": "Nemokamą emocinę paramą visą parą teikia „Jaunimo linija“: 0 800 28888. Daugiau pagalbos būdų rasite tuesi.lt. Jei gresia pavojus, skambinkite 112.",
+    "Keywords": [ "stress", "stressed", "anxiety", "depressed", "depression", "psychologist", "psychological", "mental", "emotional", "sad", "lonely", "suicide", "stresas", "nerimas", "psichologas", "psichologo", "psichologine", "emocine", "liudna", "depresija" ],
+    "Contact": "Youth Line: +370 800 28888. Emergency: 112"
+  },
+  {
+    "Id": 43,
+    "Topic": "Campus",
+    "QuestionEn": "How do I report discrimination or misconduct?",
+    "QuestionLt": "Kaip pranešti apie diskriminaciją ar pažeidimą?",
+    "AnswerEn": "Write to student.voice@kolegija.lt. You can report discrimination, inappropriate behaviour, corruption or academic dishonesty. Reports are confidential.",
+    "AnswerLt": "Rašykite student.voice@kolegija.lt. Galite pranešti apie diskriminaciją, netinkamą elgesį, korupciją ar akademinį nesąžiningumą. Informacija yra konfidenciali.",
+    "Keywords": [ "report", "discrimination", "harassment", "bullying", "corruption", "racism", "cheating", "pranesti", "diskriminacija", "korupcija", "pazeidimas", "patycios", "priekabiavimas" ],
+    "Contact": "student.voice@kolegija.lt"
+  },
+  {
+    "Id": 44,
+    "Topic": "Campus",
+    "QuestionEn": "How do I join the Students Council?",
+    "QuestionLt": "Kaip įsitraukti į Studentų atstovybę?",
+    "AnswerEn": "Sign up with the form on www.kolegija.lt/en/students-council and the Council will contact you. It represents students, helps improve studies and organises leisure activities.",
+    "AnswerLt": "Užpildykite registracijos formą svetainėje www.kolegija.lt/sa ir su jumis susisieks. Atstovybė atstovauja studentams, padeda gerinti studijas ir organizuoja laisvalaikio veiklas.",
+    "Keywords": [ "join", "students", "council", "association", "events", "activities", "club", "atstovybe", "atstovybes", "renginiai", "veiklos" ],
+    "Contact": "Students Council: ok.mene@vvk.lt"
+  },
+  {
+    "Id": 45,
+    "Topic": "Campus",
+    "QuestionEn": "Where is VBC and how do I contact it?",
+    "QuestionLt": "Kur yra VVK ir kaip susisiekti?",
+    "AnswerEn": "VBC is at Vytenio st. 9, Vilnius. General questions: info@kolegija.lt. International admissions: admission@studybusiness.eu. Finance: buhalterija@kolegija.lt. All contacts: www.kolegija.lt/en/contact.",
+    "AnswerLt": "VVK adresas: Vytenio g. 9, Vilnius. Bendri klausimai: info@kolegija.lt. Priėmimas: priemimas@kolegija.lt. Finansai: buhalterija@kolegija.lt. Visi kontaktai: www.kolegija.lt/kontaktai.",
+    "Keywords": [ "address", "location", "contact", "contacts", "phone", "coordinator", "administration", "office", "adresas", "kontaktai", "kontaktas", "telefonas", "koordinatore", "administracija", "susisiekti" ],
+    "Contact": "Studies Department: info@kolegija.lt"
+  },
+  {
+    "Id": 46,
+    "Topic": "Campus",
+    "QuestionEn": "Can I continue to a master's degree?",
+    "QuestionLt": "Ar galiu tęsti studijas magistrantūroje?",
+    "AnswerEn": "Yes. VBC graduates can go straight to master's studies at partner institutions such as Barcelona Technology School and KSU International University, with special offers for VBC students. Details: www.kolegija.lt/en/continuity-of-studies.",
+    "AnswerLt": "Taip. VVK absolventai gali iš karto stoti į magistrantūrą institucijose partnerėse, pavyzdžiui, Barcelona Technology School ir KSU International University, su specialiais pasiūlymais. Daugiau: www.kolegija.lt/studiju-testinumas.",
+    "Keywords": [ "degree", "continue", "master", "masters", "magistras", "magistro", "magistrantura", "magistranturoje", "testi" ],
+    "Contact": "Studies Department: info@kolegija.lt"
   }
 ]

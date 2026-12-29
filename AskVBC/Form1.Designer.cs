@@ -226,7 +226,7 @@ partial class Form1
         Controls.Add(pnlHeader);
         Controls.Add(flowChat);
         Controls.Add(pnlInput);
-        MinimumSize = new Size(800, 520);
+        MinimumSize = new Size(800, 600);
         Name = "Form1";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Ask VBC - Student Assistant";
