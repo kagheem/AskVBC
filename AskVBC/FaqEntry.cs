@@ -16,6 +16,12 @@ public class FaqEntry
     public string AnswerEn { get; set; } = "";
     public string AnswerLt { get; set; } = "";
 
+    // The Lithuanian answer when we want it and have it, otherwise the English one
+    public string AnswerIn(bool lithuanian)
+    {
+        return lithuanian && !string.IsNullOrWhiteSpace(AnswerLt) ? AnswerLt : AnswerEn;
+    }
+
     // Words the app looks for in the student's question
     public List<string> Keywords { get; set; } = new List<string>();
 

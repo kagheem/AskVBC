@@ -43,18 +43,19 @@ public class FaqService
 
         foreach (FaqEntry entry in Entries)
         {
-            // Score = how many of the card's keywords appear in the question
+            // Score: 3 for each question word that is one of the card's keywords,
+            // 2 when it only matches with a typo
+            List<string> keywords = entry.Keywords.Select(Normalize).ToList();
             int score = 0;
-            foreach (string keyword in entry.Keywords)
+            foreach (string word in words.Distinct())
             {
-                string cleanKeyword = Normalize(keyword);
-                foreach (string word in words)
+                if (keywords.Contains(word))
                 {
-                    if (WordsMatch(word, cleanKeyword))
-                    {
-                        score++;
-                        break; // count each keyword only once
-                    }
+                    score += 3;
+                }
+                else if (keywords.Any(keyword => WordsMatch(word, keyword)))
+                {
+                    score += 2;
                 }
             }
 

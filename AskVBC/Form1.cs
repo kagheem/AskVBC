@@ -3,11 +3,13 @@ namespace AskVBC;
 public partial class Form1 : Form
 {
     private readonly FaqService _service = new FaqService();
-    private readonly OllamaService _ollama = new OllamaService();
-    private bool _useAi = true;                  // AI mode on or off
-    private bool _useAiInLithuanian = false;     // keep false until the AI's Lithuanian is checked
+    private readonly AnswerService _answers;     // Kie.ai, then Ollama, then the plain FAQ
     private string _language = "EN";             // "EN" or "LT"
     private bool _reflowing;
+
+    // The topic list in the chat now: its title row and its row of questions
+    private readonly List<Control> _topicRows = new List<Control>();
+    private string _shownTopic = "";             // for example "Exams EN"
 
     // Fade-in animation for new bubbles (bubble -> progress from 0 to 1)
     private readonly Dictionary<BubbleLabel, float> _fading = new Dictionary<BubbleLabel, float>();
@@ -24,11 +26,26 @@ public partial class Form1 : Form
     {
         InitializeComponent();
 
+        // The logo in the title bar and the taskbar (app.ico is built into the program)
+        Icon = new Icon(typeof(Form1), "app.ico");
+
         // Load the cards from faq.json
         _service.Load();
 
+        // Read appsettings.json and prepare the AI
+        AppSettings settings = AppSettings.Load(Path.Combine(AppContext.BaseDirectory, "appsettings.json"));
+        _answers = new AnswerService(_service, settings, AppSettings.ReadKieApiKey());
+
         // When the window changes size, rearrange the bubbles
         flowChat.ClientSizeChanged += (s, e) => ReflowRows();
+
+        // The chat panel decides on scrollbars while the rows still have their old width.
+        // Ask it again after the rows fit, or a sideways scrollbar stays when the window shrinks.
+        flowChat.Resize += (s, e) =>
+        {
+            ReflowRows();
+            flowChat.PerformLayout();
+        };
 
         _fadeTimer.Tick += FadeTick;
         _typingTimer.Tick += TypingTick;
@@ -129,14 +146,38 @@ public partial class Form1 : Form
             return;
         }
 
-        AddMessage("Ask VBC", T(
+        // Clicked again while its list is still the last thing in the chat: nothing to do
+        string topicKey = topic + " " + _language;
+        if (_shownTopic == topicKey && flowChat.Controls[flowChat.Controls.Count - 1] == _topicRows.LastOrDefault())
+        {
+            flowChat.ScrollControlIntoView(_topicRows[_topicRows.Count - 1]);
+            return;
+        }
+
+        // Only one topic list at a time: hide the previous one
+        HideTopic();
+        _shownTopic = topicKey;
+        _topicRows.Add(AddMessage("Ask VBC", T(
             "Here are some questions about \"" + topicName + "\":",
-            "Keli klausimai tema \"" + topicName + "\":"));
-        AddSuggestions(entries);
+            "Keli klausimai tema \"" + topicName + "\":")));
+        _topicRows.Add(AddSuggestions(entries));
     }
 
-    // Adds a row of clickable question chips to the chat
-    private void AddSuggestions(List<FaqEntry> entries)
+    // Removes the topic list from the chat
+    private void HideTopic()
+    {
+        foreach (Control row in _topicRows)
+        {
+            flowChat.Controls.Remove(row);
+            row.Dispose();
+        }
+
+        _topicRows.Clear();
+        _shownTopic = "";
+    }
+
+    // Adds a row of clickable question chips to the chat and returns it
+    private Panel AddSuggestions(List<FaqEntry> entries)
     {
         var row = new Panel
         {
@@ -170,6 +211,7 @@ public partial class Form1 : Form
         flowChat.Controls.Add(row);
         LayoutRow(row);
         flowChat.ScrollControlIntoView(row);
+        return row;
     }
 
     // Runs when the student clicks Send (or presses Enter)
@@ -200,33 +242,16 @@ public partial class Form1 : Form
         StartTyping();
 
         string reply = T(
-            "I'm not sure about this one, so I won't guess. Please contact the Study Department: [email to be added]",
-            "Dėl šio klausimo neturiu patikimo atsakymo, todėl nespėlioju. Susisiekite su Studijų skyriumi: [el. paštas bus pridėtas]");
+            "I'm not sure about this one, so I won't guess. Please contact the Studies Department: info@kolegija.lt",
+            "Dėl šio klausimo neturiu patikimo atsakymo, todėl nespėlioju. Susisiekite su Studijų skyriumi: info@kolegija.lt");
 
         try
         {
-            // Use the clicked card, or ask the librarian to search
-            FaqEntry? entry = known ?? _service.FindAnswer(text);
-            if (entry != null)
+            // Kie.ai first, then Ollama, then the plain FAQ answer
+            AnswerResult result = await _answers.AskAsync(text, known, _language == "LT");
+            if (result.Text != null)
             {
-                bool lt = _language == "LT";
-
-                // Use the Lithuanian answer when we have one
-                string faqAnswer = (lt && !string.IsNullOrWhiteSpace(entry.AnswerLt))
-                    ? entry.AnswerLt
-                    : entry.AnswerEn;
-                reply = faqAnswer;
-
-                // Optional: ask Ollama to make the answer friendlier
-                bool aiAllowed = _useAi && (!lt || _useAiInLithuanian);
-                if (aiAllowed)
-                {
-                    string? aiReply = await _ollama.RewriteAsync(faqAnswer, text, lt ? "Lithuanian" : "English");
-                    if (aiReply != null)
-                    {
-                        reply = aiReply;
-                    }
-                }
+                reply = result.Text;
             }
         }
         finally
